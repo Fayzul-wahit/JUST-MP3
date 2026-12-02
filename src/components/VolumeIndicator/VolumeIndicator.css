@@ -1,0 +1,40 @@
+/* Circular Volume Progress Arc Overlay for Held Joystick Knob */
+
+.volume-arc-svg {
+  position: absolute;
+  inset: -10px;
+  width: 100px;
+  height: 100px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.volume-arc-track {
+  fill: none;
+  stroke: var(--color-champagne-beige);
+  stroke-width: 4;
+}
+
+.volume-arc-fill {
+  fill: none;
+  stroke: var(--color-soft-bronze);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 80ms linear;
+}
+
+.volume-readout-icon {
+  font-size: 16px;
+  color: var(--color-mocha-brown);
+}
+
+.volume-readout-value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+  color: var(--color-dark-espresso);
+  font-variant-numeric: tabular-nums;
+}
+

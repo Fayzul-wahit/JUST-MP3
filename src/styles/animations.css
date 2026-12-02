@@ -1,0 +1,76 @@
+/* JUST MP3 — Keyframes & Motion Transitions */
+
+@keyframes spinVinyl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spinning {
+  animation: spinVinyl var(--duration-vinyl-spin) linear infinite;
+}
+
+.vinyl-paused {
+  animation-play-state: paused;
+}
+
+@keyframes satelliteEmerge {
+  from {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.joystick-satellite-enter {
+  animation: satelliteEmerge var(--duration-joystick-emerge) var(--ease-joystick-emerge) both;
+}
+
+@keyframes orbitFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.joystick-orbit-enter {
+  animation: orbitFadeIn var(--duration-joystick-emerge) var(--ease-joystick-emerge) both;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.drawer-enter {
+  animation: drawerSlideIn var(--duration-drawer-enter) var(--ease-drawer-enter) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spinning {
+    animation-duration: 32s;
+  }
+
+  .joystick-satellite-enter,
+  .joystick-orbit-enter,
+  .drawer-enter {
+    animation: none;
+  }
+}
+

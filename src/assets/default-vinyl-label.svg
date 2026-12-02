@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="sunsetGrad" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#F8F0E6" />
+      <stop offset="45%" stop-color="#D7A97C" />
+      <stop offset="80%" stop-color="#966343" />
+      <stop offset="100%" stop-color="#4A2D1B" />
+    </radialGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#sunsetGrad)" />
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#F8F0E6" stroke-opacity="0.35" stroke-width="1.5" />
+  <circle cx="100" cy="100" r="68" fill="none" stroke="#392519" stroke-opacity="0.25" stroke-width="1" />
+  <path d="M0 138 Q50 118 100 132 T200 124 L200 200 L0 200 Z" fill="#5B3925" fill-opacity="0.65" />
+  <path d="M0 156 Q65 142 125 154 T200 148 L200 200 L0 200 Z" fill="#392519" fill-opacity="0.82" />
+  <text x="100" y="64" text-anchor="middle" font-family="Georgia, serif" font-size="11" letter-spacing="3" fill="#392519" fill-opacity="0.75">JUST MP3</text>
+</svg>
+

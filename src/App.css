@@ -1,0 +1,91 @@
+/* Stage 1 Secondary Panels (Settings & About) & Player Shell States */
+
+.player-shell-content {
+  min-height: calc(100dvh - var(--space-lg) - var(--space-md));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: filter var(--duration-drawer-enter) var(--ease-drawer-enter);
+}
+
+.player-shell-content.is-blurred {
+  filter: blur(2px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.stage-panel {
+  width: 100%;
+  margin: auto 0;
+  padding: var(--space-lg);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(184, 149, 118, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.stage-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid rgba(184, 149, 118, 0.25);
+}
+
+.stage-panel-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 30px;
+  color: var(--color-dark-espresso);
+}
+
+.stage-panel-copy {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-mocha-brown);
+}
+
+.stage-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(184, 149, 118, 0.2);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-dark-espresso);
+}
+
+.stage-setting-value {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-mocha-brown);
+}
+
+.stage-back-btn {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(184, 149, 118, 0.45);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-dark-espresso);
+}
+
+.player-error-banner {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(186, 26, 26, 0.25);
+  background-color: rgba(186, 26, 26, 0.08);
+  color: var(--color-error);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+

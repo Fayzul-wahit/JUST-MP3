@@ -1,0 +1,1383 @@
+<!-- Home Screen - Normal State -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JUST MP3 — Home Screen (Normal)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F0E6',
+        'champagne-beige': '#E8D8C7',
+        'soft-bronze': '#B89576',
+        'mocha-brown': '#79543C',
+        'dark-espresso': '#392519',
+        'surface': '#F8F0E6',
+        'on-surface': '#392519',
+        'on-surface-variant': '#79543C',
+        'surface-container-low': '#F3E8DC',
+        'surface-container': '#E8D8C7',
+        'surface-container-high': '#DFCCB8',
+        'primary': '#79543C',
+        'on-primary': '#F8F0E6',
+        'secondary': '#B89576',
+        'on-secondary': '#392519',
+        'outline': '#B89576',
+        'outline-variant': '#D4C3BA',
+        'vinyl-black': '#231A14',
+        'vinyl-groove': '#392E28',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'joystick-emerge': '280ms',
+        'joystick-retract': '200ms',
+        'drawer-enter': '320ms',
+        'vinyl-spin': '8000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'joystick-emerge': '0ms',
+        'joystick-retract': '0ms',
+        'drawer-enter': '0ms',
+        'vinyl-spin': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'joystick-emerge': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'joystick-retract': 'cubic-bezier(0.4, 0, 1, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'vinyl-spin': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Neumorphic & Physical Hardware Surfaces */
+    .neu-surface {
+      background: linear-gradient(145deg, #FCF7F0, #EDE0D1);
+      box-shadow:
+        6px 8px 16px rgba(57, 37, 25, 0.14),
+        -5px -5px 14px rgba(255, 252, 247, 0.92),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .neu-knob-lg {
+      background: radial-gradient(circle at 32% 28%, #FFFBF5 0%, #F5EAE0 55%, #E3D1BE 100%);
+      box-shadow:
+        10px 14px 26px rgba(57, 37, 25, 0.22),
+        -8px -8px 20px rgba(255, 252, 247, 0.95),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(121, 84, 60, 0.14);
+    }
+
+    .turntable-plinth {
+      background: linear-gradient(155deg, #EFE2D3 0%, #E8D8C7 55%, #DCC7B2 100%);
+      box-shadow:
+        14px 18px 34px rgba(57, 37, 25, 0.18),
+        -10px -10px 24px rgba(255, 252, 247, 0.88),
+        inset 0 2px 3px rgba(255, 252, 247, 0.75),
+        inset 0 -3px 6px rgba(121, 84, 60, 0.16);
+    }
+
+    .platter-well {
+      background: radial-gradient(circle, #D4BFA8 0%, #DFCCB8 70%, #C7AF95 100%);
+      box-shadow:
+        inset 3px 5px 12px rgba(57, 37, 25, 0.26),
+        inset -2px -2px 8px rgba(255, 252, 247, 0.6);
+    }
+
+    .vinyl-disc {
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #231A14 0px,
+          #231A14 2px,
+          #32261F 3px,
+          #231A14 4px
+        );
+      box-shadow:
+        0 8px 20px rgba(35, 26, 20, 0.42),
+        inset 0 0 0 2px rgba(184, 149, 118, 0.2);
+    }
+
+    .vinyl-sheen {
+      background: conic-gradient(
+        from 35deg,
+        transparent 0deg,
+        rgba(248, 240, 230, 0.09) 28deg,
+        transparent 62deg,
+        transparent 180deg,
+        rgba(248, 240, 230, 0.08) 210deg,
+        transparent 245deg
+      );
+    }
+
+    .bronze-spindle {
+      background: radial-gradient(circle at 35% 30%, #E7D2BC 0%, #B89576 55%, #79543C 100%);
+      box-shadow: 0 2px 5px rgba(35, 26, 20, 0.45);
+    }
+
+    .tonearm-base {
+      background: radial-gradient(circle at 35% 30%, #DFC7AE 0%, #B89576 62%, #79543C 100%);
+      box-shadow:
+        3px 5px 10px rgba(57, 37, 25, 0.28),
+        inset 0 1px 2px rgba(255, 251, 245, 0.7);
+    }
+
+    .tonearm-tube {
+      background: linear-gradient(90deg, #8F6B50 0%, #D9BEA3 45%, #B89576 75%, #79543C 100%);
+      box-shadow: 3px 4px 8px rgba(35, 26, 20, 0.32);
+    }
+
+    .progress-track {
+      box-shadow: inset 0 1px 3px rgba(57, 37, 25, 0.2);
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 8s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-soft-bronze/30">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin pt-gutter-lg pb-gutter-md overflow-x-hidden relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- A. Top Header with Circular Hamburger Menu -->
+    <header class="w-full flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-soft-bronze"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-widest uppercase text-on-surface-variant">JUST MP3</span>
+      </div>
+
+      <!-- HamburgerMenu Trigger -->
+      <button id="menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-component="NavigationMenu" type="button" aria-label="Open navigation menu" class="neu-surface w-11 h-11 rounded-full border border-soft-bronze/35 flex flex-col items-center justify-center gap-1 active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        <span class="w-4 h-0.5 rounded-full bg-dark-espresso block"></span>
+        <span class="w-4 h-0.5 rounded-full bg-dark-espresso block"></span>
+        <span class="w-4 h-0.5 rounded-full bg-dark-espresso block"></span>
+      </button>
+    </header>
+
+    <!-- B & C. Vintage Turntable + Subtle Side Waveform Decoration -->
+    <main class="w-full flex flex-col items-center gap-section my-auto py-gutter-md">
+      <section aria-label="Vintage Turntable" class="w-full flex items-center justify-center gap-gutter-sm">
+
+        <!-- Left Subtle Audio Waveform Decoration -->
+        <div aria-hidden="true" class="flex items-center gap-1 opacity-55">
+          <span class="w-0.5 h-3 rounded-full bg-soft-bronze/60"></span>
+          <span class="w-0.5 h-6 rounded-full bg-soft-bronze/80"></span>
+          <span class="w-0.5 h-10 rounded-full bg-mocha-brown/50"></span>
+          <span class="w-0.5 h-5 rounded-full bg-soft-bronze/75"></span>
+        </div>
+
+        <!-- Turntable Component -->
+        <div data-component="Turntable" class="turntable-plinth relative w-72 h-72 rounded-xl border border-soft-bronze/45 p-gutter-md flex items-center justify-center shrink-0">
+          <!-- Corner Hardware Rivets -->
+          <span aria-hidden="true" class="absolute top-3 left-3 w-2 h-2 rounded-full bronze-spindle opacity-75"></span>
+          <span aria-hidden="true" class="absolute bottom-3 left-3 w-2 h-2 rounded-full bronze-spindle opacity-75"></span>
+          <span aria-hidden="true" class="absolute bottom-3 right-3 w-2 h-2 rounded-full bronze-spindle opacity-75"></span>
+
+          <!-- Recessed Platter Well -->
+          <div class="platter-well w-56 h-56 rounded-full p-2 flex items-center justify-center relative">
+            <!-- VinylRecord Component -->
+            <div id="vinyl-record" data-component="VinylRecord" class="vinyl-disc vinyl-spinning w-full h-full rounded-full relative flex items-center justify-center">
+              <!-- Specular Vinyl Sheen -->
+              <div class="vinyl-sheen absolute inset-0 rounded-full pointer-events-none"></div>
+
+              <!-- Album Artwork Center Label -->
+              <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-soft-bronze/70 shadow-md relative flex items-center justify-center">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtEiylZiNuLkLjY4BTEeyw3zzbg_OE-FkLDsFp4fYG932nmKPHIf67DO1BZG0C5jAcxXHV6Zp73Cuh7BGXsBcE1QhXUQTvpQLySlixrLdj4b-IJebi7gGXk8DU7z-Ea1dZa_1ZSKlvPZNBJSZMCrCjvcKJYgeKqozuH2ui9PDVJH0dtL-MJtfvIIA3GXYeeiaLkx5OKpSYInMAdIeZSPJ6Z3RWKcxSsjOL5wpr9e_xRYvGAwvA_wi1ZA" alt="Texas Sun album artwork" class="w-full h-full object-cover">
+                <!-- Central Vinyl Spindle -->
+                <div class="bronze-spindle absolute w-4 h-4 rounded-full border border-warm-ivory/70"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tonearm Component -->
+          <div data-component="Tonearm" aria-hidden="true" class="absolute top-4 right-4 w-20 h-44 pointer-events-none">
+            <!-- Pivot Housing -->
+            <div class="tonearm-base absolute top-0 right-0 w-10 h-10 rounded-full border border-warm-ivory/50 flex items-center justify-center">
+              <div class="w-4 h-4 rounded-full bg-dark-espresso/80 border border-soft-bronze/60"></div>
+            </div>
+            <!-- Counterweight -->
+            <div class="tonearm-tube absolute -top-1 right-2 w-4 h-5 rounded-sm rotate-12 opacity-90"></div>
+            <!-- Main Tonearm Tube -->
+            <div class="tonearm-tube absolute top-6 right-4 w-2 h-28 rounded-full origin-top rotate-[22deg]">
+              <!-- Headshell & Cartridge -->
+              <div class="absolute -bottom-3 -left-1 w-4 h-6 rounded-sm bg-dark-espresso border border-soft-bronze/70 rotate-[14deg] shadow-md"></div>
+            </div>
+          </div>
+
+          <!-- Subtle Hardware Speed & Power Indicators -->
+          <div class="absolute bottom-3 left-7 flex items-center gap-gutter-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-mocha-brown"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-mono-sm text-dark-espresso">33 RPM</span>
+          </div>
+        </div>
+
+        <!-- Right Subtle Audio Waveform Decoration -->
+        <div aria-hidden="true" class="flex items-center gap-1 opacity-55">
+          <span class="w-0.5 h-5 rounded-full bg-soft-bronze/75"></span>
+          <span class="w-0.5 h-10 rounded-full bg-mocha-brown/50"></span>
+          <span class="w-0.5 h-6 rounded-full bg-soft-bronze/80"></span>
+          <span class="w-0.5 h-3 rounded-full bg-soft-bronze/60"></span>
+        </div>
+      </section>
+
+      <!-- D. Song Information -->
+      <section data-component="SongInformation" aria-label="Now Playing" class="w-full grid grid-cols-[44px_1fr_44px] items-center gap-gutter-sm">
+        <!-- FavouriteButton -->
+        <button id="fav-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-component="FavouriteButton" type="button" aria-label="Favourite song" aria-pressed="true" class="neu-surface w-11 h-11 rounded-full border border-soft-bronze/35 flex items-center justify-center text-mocha-brown active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        </button>
+
+        <!-- Artist & Song Title -->
+        <div class="flex flex-col items-center text-center min-w-0">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-espresso text-balance">Khruangbin</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-mocha-brown text-pretty">Texas Sun</p>
+        </div>
+
+        <!-- MuteButton -->
+        <button id="mute-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-component="MuteButton" type="button" aria-label="Mute audio" aria-pressed="false" class="neu-surface w-11 h-11 rounded-full border border-soft-bronze/35 flex items-center justify-center text-dark-espresso active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+        </button>
+      </section>
+
+      <!-- E. Music Progress Bar -->
+      <section aria-label="Track Progress" class="w-full px-gutter-xs">
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" data-component="ProgressSlider" class="w-full flex flex-col gap-gutter-sm cursor-pointer">
+          <span data-design-text-token="label-sm" class="sr-only font-label text-label-sm">Track Progress</span>
+          <div class="progress-track relative w-full h-1.5 rounded-full bg-champagne-beige flex items-center">
+            <div class="h-full w-2/5 rounded-full bg-soft-bronze"></div>
+            <div class="w-4 h-4 -ml-2 rounded-full bg-soft-bronze border-2 border-warm-ivory shadow-md"></div>
+            <input type="range" min="0" max="258" value="102" step="1" aria-label="Playback position" class="sr-only">
+          </div>
+          <div class="flex items-center justify-between w-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-mocha-brown tabular-nums">01:42</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-mocha-brown tabular-nums">04:18</span>
+          </div>
+        </label>
+      </section>
+
+      <!-- 4. SIGNATURE FEATURE: Floating Gesture Joystick (STATE 1 - NORMAL) -->
+      <section aria-label="Playback Control" class="w-full flex items-center justify-center py-gutter-sm">
+        <div data-component="GestureJoystick" class="relative flex items-center justify-center">
+          <button id="joystick-center" type="button" aria-label="Pause playback" class="neu-knob-lg w-24 h-24 rounded-full border-2 border-soft-bronze/60 flex items-center justify-center text-dark-espresso active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span id="play-icon" class="material-symbols-outlined text-display-lg text-dark-espresso" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. Minimal Bottom Upward Chevron Handle -->
+    <footer class="w-full flex items-center justify-center pt-gutter-xs">
+      <button type="button" aria-label="Show queue details" class="flex flex-col items-center text-mocha-brown/70 hover:text-dark-espresso transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">keyboard_arrow_up</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const knob = document.getElementById('joystick-center');
+      const playIcon = document.getElementById('play-icon');
+      const vinyl = document.getElementById('vinyl-record');
+      let playing = true;
+
+      if (knob && playIcon && vinyl) {
+        knob.addEventListener('click', function () {
+          playing = !playing;
+          playIcon.textContent = playing ? 'pause' : 'play_arrow';
+          knob.setAttribute('aria-label', playing ? 'Pause playback' : 'Play playback');
+          if (playing) {
+            vinyl.classList.remove('vinyl-paused');
+          } else {
+            vinyl.classList.add('vinyl-paused');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- Home Screen - Expanded Joystick -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JUST MP3 — Home Screen (Expanded Joystick)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F0E6',
+        'champagne-beige': '#E8D8C7',
+        'soft-bronze': '#B89576',
+        'mocha-brown': '#79543C',
+        'dark-espresso': '#392519',
+        'surface': '#F8F0E6',
+        'on-surface': '#392519',
+        'on-surface-variant': '#79543C',
+        'surface-container-low': '#F3E8DC',
+        'surface-container': '#E8D8C7',
+        'surface-container-high': '#DFCCB8',
+        'primary': '#79543C',
+        'on-primary': '#F8F0E6',
+        'secondary': '#B89576',
+        'on-secondary': '#392519',
+        'outline': '#B89576',
+        'outline-variant': '#D4C3BA',
+        'vinyl-black': '#231A14',
+        'vinyl-groove': '#392E28',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'joystick-emerge': '280ms',
+        'joystick-retract': '200ms',
+        'drawer-enter': '320ms',
+        'vinyl-spin': '8000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'joystick-emerge': '0ms',
+        'joystick-retract': '0ms',
+        'drawer-enter': '0ms',
+        'vinyl-spin': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'joystick-emerge': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'joystick-retract': 'cubic-bezier(0.4, 0, 1, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'vinyl-spin': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .neu-surface {
+      background: linear-gradient(145deg, #FCF7F0, #EDE0D1);
+      box-shadow:
+        6px 8px 16px rgba(57, 37, 25, 0.14),
+        -5px -5px 14px rgba(255, 252, 247, 0.92),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .neu-satellite {
+      background: linear-gradient(145deg, #F6ECE1, #E5D3C0);
+      box-shadow:
+        6px 8px 16px rgba(57, 37, 25, 0.18),
+        -4px -4px 12px rgba(255, 252, 247, 0.9),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .neu-knob-held {
+      background: radial-gradient(circle at 38% 36%, #F4E7D9 0%, #E7D5C2 60%, #D9C2AA 100%);
+      box-shadow:
+        0 0 0 6px rgba(184, 149, 118, 0.22),
+        6px 10px 22px rgba(57, 37, 25, 0.24),
+        -5px -5px 14px rgba(255, 252, 247, 0.88),
+        inset 0 2px 6px rgba(57, 37, 25, 0.14);
+    }
+
+    .joystick-orbit {
+      background: radial-gradient(circle, rgba(232, 216, 199, 0.55) 0%, rgba(248, 240, 230, 0.15) 70%, transparent 100%);
+    }
+
+    .turntable-plinth {
+      background: linear-gradient(155deg, #EFE2D3 0%, #E8D8C7 55%, #DCC7B2 100%);
+      box-shadow:
+        14px 18px 34px rgba(57, 37, 25, 0.18),
+        -10px -10px 24px rgba(255, 252, 247, 0.88),
+        inset 0 2px 3px rgba(255, 252, 247, 0.75),
+        inset 0 -3px 6px rgba(121, 84, 60, 0.16);
+    }
+
+    .platter-well {
+      background: radial-gradient(circle, #D4BFA8 0%, #DFCCB8 70%, #C7AF95 100%);
+      box-shadow:
+        inset 3px 5px 12px rgba(57, 37, 25, 0.26),
+        inset -2px -2px 8px rgba(255, 252, 247, 0.6);
+    }
+
+    .vinyl-disc {
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #231A14 0px,
+          #231A14 2px,
+          #32261F 3px,
+          #231A14 4px
+        );
+      box-shadow:
+        0 8px 20px rgba(35, 26, 20, 0.42),
+        inset 0 0 0 2px rgba(184, 149, 118, 0.2);
+    }
+
+    .vinyl-sheen {
+      background: conic-gradient(
+        from 35deg,
+        transparent 0deg,
+        rgba(248, 240, 230, 0.09) 28deg,
+        transparent 62deg,
+        transparent 180deg,
+        rgba(248, 240, 230, 0.08) 210deg,
+        transparent 245deg
+      );
+    }
+
+    .bronze-spindle {
+      background: radial-gradient(circle at 35% 30%, #E7D2BC 0%, #B89576 55%, #79543C 100%);
+      box-shadow: 0 2px 5px rgba(35, 26, 20, 0.45);
+    }
+
+    .tonearm-base {
+      background: radial-gradient(circle at 35% 30%, #DFC7AE 0%, #B89576 62%, #79543C 100%);
+      box-shadow:
+        3px 5px 10px rgba(57, 37, 25, 0.28),
+        inset 0 1px 2px rgba(255, 251, 245, 0.7);
+    }
+
+    .tonearm-tube {
+      background: linear-gradient(90deg, #8F6B50 0%, #D9BEA3 45%, #B89576 75%, #79543C 100%);
+      box-shadow: 3px 4px 8px rgba(35, 26, 20, 0.32);
+    }
+
+    .progress-track {
+      box-shadow: inset 0 1px 3px rgba(57, 37, 25, 0.2);
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 8s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-soft-bronze/30">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin pt-gutter-lg pb-gutter-md overflow-x-hidden relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- A. Top Header with Circular Hamburger Menu -->
+    <header class="w-full flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-soft-bronze"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-widest uppercase text-on-surface-variant">JUST MP3</span>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-component="NavigationMenu" type="button" aria-label="Open navigation menu" class="neu-surface w-11 h-11 rounded-full border border-soft-bronze/35 flex flex-col items-center justify-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        <span class="w-4 h-0.5 rounded-full bg-dark-espresso block"></span>
+        <span class="w-4 h-0.5 rounded-full bg-dark-espresso block"></span>
+        <span class="w-4 h-0.5 rounded-full bg-dark-espresso block"></span>
+      </button>
+    </header>
+
+    <!-- B & C. Vintage Turntable + Subtle Side Waveform Decoration -->
+    <main class="w-full flex flex-col items-center gap-gutter-md my-auto py-gutter-sm">
+      <section aria-label="Vintage Turntable" class="w-full flex items-center justify-center gap-gutter-sm">
+        <div aria-hidden="true" class="flex items-center gap-1 opacity-55">
+          <span class="w-0.5 h-3 rounded-full bg-soft-bronze/60"></span>
+          <span class="w-0.5 h-6 rounded-full bg-soft-bronze/80"></span>
+          <span class="w-0.5 h-10 rounded-full bg-mocha-brown/50"></span>
+          <span class="w-0.5 h-5 rounded-full bg-soft-bronze/75"></span>
+        </div>
+
+        <div data-component="Turntable" class="turntable-plinth relative w-64 h-64 rounded-xl border border-soft-bronze/45 p-gutter-md flex items-center justify-center shrink-0">
+          <span aria-hidden="true" class="absolute top-3 left-3 w-2 h-2 rounded-full bronze-spindle opacity-75"></span>
+          <span aria-hidden="true" class="absolute bottom-3 left-3 w-2 h-2 rounded-full bronze-spindle opacity-75"></span>
+          <span aria-hidden="true" class="absolute bottom-3 right-3 w-2 h-2 rounded-full bronze-spindle opacity-75"></span>
+
+          <div class="platter-well w-52 h-52 rounded-full p-2 flex items-center justify-center relative">
+            <div data-component="VinylRecord" class="vinyl-disc vinyl-spinning w-full h-full rounded-full relative flex items-center justify-center">
+              <div class="vinyl-sheen absolute inset-0 rounded-full pointer-events-none"></div>
+              <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-soft-bronze/70 shadow-md relative flex items-center justify-center">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtEiylZiNuLkLjY4BTEeyw3zzbg_OE-FkLDsFp4fYG932nmKPHIf67DO1BZG0C5jAcxXHV6Zp73Cuh7BGXsBcE1QhXUQTvpQLySlixrLdj4b-IJebi7gGXk8DU7z-Ea1dZa_1ZSKlvPZNBJSZMCrCjvcKJYgeKqozuH2ui9PDVJH0dtL-MJtfvIIA3GXYeeiaLkx5OKpSYInMAdIeZSPJ6Z3RWKcxSsjOL5wpr9e_xRYvGAwvA_wi1ZA" alt="Texas Sun album artwork" class="w-full h-full object-cover">
+                <div class="bronze-spindle absolute w-3.5 h-3.5 rounded-full border border-warm-ivory/70"></div>
+              </div>
+            </div>
+          </div>
+
+          <div data-component="Tonearm" aria-hidden="true" class="absolute top-3 right-3 w-16 h-40 pointer-events-none">
+            <div class="tonearm-base absolute top-0 right-0 w-9 h-9 rounded-full border border-warm-ivory/50 flex items-center justify-center">
+              <div class="w-3.5 h-3.5 rounded-full bg-dark-espresso/80 border border-soft-bronze/60"></div>
+            </div>
+            <div class="tonearm-tube absolute top-5 right-3.5 w-2 h-24 rounded-full origin-top rotate-[22deg]">
+              <div class="absolute -bottom-2.5 -left-1 w-3.5 h-5 rounded-sm bg-dark-espresso border border-soft-bronze/70 rotate-[14deg] shadow-md"></div>
+            </div>
+          </div>
+
+          <div class="absolute bottom-2.5 left-6 flex items-center gap-gutter-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-mocha-brown"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-mono-sm text-dark-espresso">33 RPM</span>
+          </div>
+        </div>
+
+        <div aria-hidden="true" class="flex items-center gap-1 opacity-55">
+          <span class="w-0.5 h-5 rounded-full bg-soft-bronze/75"></span>
+          <span class="w-0.5 h-10 rounded-full bg-mocha-brown/50"></span>
+          <span class="w-0.5 h-6 rounded-full bg-soft-bronze/80"></span>
+          <span class="w-0.5 h-3 rounded-full bg-soft-bronze/60"></span>
+        </div>
+      </section>
+
+      <!-- D. Song Information -->
+      <section data-component="SongInformation" aria-label="Now Playing" class="w-full grid grid-cols-[44px_1fr_44px] items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-component="FavouriteButton" type="button" aria-label="Favourite song" aria-pressed="true" class="neu-surface w-11 h-11 rounded-full border border-soft-bronze/35 flex items-center justify-center text-mocha-brown">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        </button>
+
+        <div class="flex flex-col items-center text-center min-w-0">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-espresso text-balance">Khruangbin</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-mocha-brown text-pretty">Texas Sun</p>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-component="MuteButton" type="button" aria-label="Mute audio" aria-pressed="false" class="neu-surface w-11 h-11 rounded-full border border-soft-bronze/35 flex items-center justify-center text-dark-espresso">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+        </button>
+      </section>
+
+      <!-- E. Music Progress Bar -->
+      <section aria-label="Track Progress" class="w-full px-gutter-xs">
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" data-component="ProgressSlider" class="w-full flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="sr-only font-label text-label-sm">Track Progress</span>
+          <div class="progress-track relative w-full h-1.5 rounded-full bg-champagne-beige flex items-center">
+            <div class="h-full w-2/5 rounded-full bg-soft-bronze"></div>
+            <div class="w-4 h-4 -ml-2 rounded-full bg-soft-bronze border-2 border-warm-ivory shadow-md"></div>
+            <input type="range" min="0" max="258" value="102" step="1" aria-label="Playback position" class="sr-only">
+          </div>
+          <div class="flex items-center justify-between w-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-mocha-brown tabular-nums">01:42</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-mocha-brown tabular-nums">04:18</span>
+          </div>
+        </label>
+      </section>
+
+      <!-- 4. SIGNATURE FEATURE: Floating Gesture Joystick (STATE 2 - EXPANDED HOLD) -->
+      <section aria-label="Expanded Gesture Joystick" class="w-full flex items-center justify-center">
+        <div data-component="GestureJoystick" class="joystick-orbit relative w-56 h-56 rounded-full border border-soft-bronze/25 grid grid-cols-3 grid-rows-3 place-items-center p-gutter-xs">
+          <!-- Top: Volume Up -->
+          <div class="col-start-2 row-start-1">
+            <button data-component-id="button-icon-satellite" data-component-type="button" data-component-variant="icon" data-component="DirectionalControl" type="button" aria-label="Increase volume" class="neu-satellite w-12 h-12 rounded-full border border-soft-bronze/50 flex items-center justify-center text-dark-espresso transition-transform duration-joystick-emerge ease-joystick-emerge">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_up</span>
+            </button>
+          </div>
+
+          <!-- Left: Previous Track -->
+          <div class="col-start-1 row-start-2">
+            <button data-component-id="button-icon-satellite" data-component-type="button" data-component-variant="icon" data-component="DirectionalControl" type="button" aria-label="Previous track" class="neu-satellite w-12 h-12 rounded-full border border-soft-bronze/50 flex items-center justify-center text-dark-espresso transition-transform duration-joystick-emerge ease-joystick-emerge">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">skip_previous</span>
+            </button>
+          </div>
+
+          <!-- Center: Held Play/Pause Knob (Largest) -->
+          <div class="col-start-2 row-start-2 z-10">
+            <button type="button" aria-label="Pause playback (joystick held)" aria-pressed="true" class="neu-knob-held w-20 h-20 rounded-full border-2 border-soft-bronze flex items-center justify-center text-dark-espresso">
+              <span class="material-symbols-outlined text-display-lg-mobile text-dark-espresso" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pause</span>
+            </button>
+          </div>
+
+          <!-- Right: Next Track -->
+          <div class="col-start-3 row-start-2">
+            <button data-component-id="button-icon-satellite" data-component-type="button" data-component-variant="icon" data-component="DirectionalControl" type="button" aria-label="Next track" class="neu-satellite w-12 h-12 rounded-full border border-soft-bronze/50 flex items-center justify-center text-dark-espresso transition-transform duration-joystick-emerge ease-joystick-emerge">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">skip_next</span>
+            </button>
+          </div>
+
+          <!-- Bottom: Volume Down -->
+          <div class="col-start-2 row-start-3">
+            <button data-component-id="button-icon-satellite" data-component-type="button" data-component-variant="icon" data-component="DirectionalControl" type="button" aria-label="Decrease volume" class="neu-satellite w-12 h-12 rounded-full border border-soft-bronze/50 flex items-center justify-center text-dark-espresso transition-transform duration-joystick-emerge ease-joystick-emerge">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_down</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. Minimal Bottom Upward Chevron Handle -->
+    <footer class="w-full flex items-center justify-center pt-gutter-xs">
+      <button type="button" aria-label="Show queue details" class="flex flex-col items-center text-mocha-brown/70">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">keyboard_arrow_up</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>
+
+<!-- Volume Adjustment Feedback -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JUST MP3 — Volume Adjustment Feedback</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F0E6',
+        'champagne-beige': '#E8D8C7',
+        'soft-bronze': '#B89576',
+        'mocha-brown': '#79543C',
+        'dark-espresso': '#392519',
+        'surface': '#F8F0E6',
+        'on-surface': '#392519',
+        'on-surface-variant': '#79543C',
+        'surface-container-low': '#F3E8DC',
+        'surface-container': '#E8D8C7',
+        'surface-container-high': '#DFCCB8',
+        'primary': '#79543C',
+        'on-primary': '#F8F0E6',
+        'secondary': '#B89576',
+        'on-secondary': '#392519',
+        'outline': '#B89576',
+        'outline-variant': '#D4C3BA',
+        'vinyl-black': '#231A14',
+        'vinyl-groove': '#392E28',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'joystick-emerge': '280ms',
+        'joystick-retract': '200ms',
+        'drawer-enter': '320ms',
+        'vinyl-spin': '8000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'joystick-emerge': '0ms',
+        'joystick-retract': '0ms',
+        'drawer-enter': '0ms',
+        'vinyl-spin': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'joystick-emerge': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'joystick-retract': 'cubic-bezier(0.4, 0, 1, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'vinyl-spin': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .neu-surface {
+      background: linear-gradient(145deg, #FCF7F0, #EDE0D1);
+      box-shadow:
+        6px 8px 16px rgba(57, 37, 25, 0.14),
+        -5px -5px 14px rgba(255, 252, 247, 0.92),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .neu-satellite {
+      background: linear-gradient(145deg, #F6ECE1, #E5D3C0);
+      box-shadow:
+        6px 8px 16px rgba(57, 37, 25, 0.18),
+        -4px -4px 12px rgba(255, 252, 247, 0.9),
+        inset 0 1px 1px rgba(255, 255, 255, 0.85);
+    }
+
+    .neu-satellite-active {
+      background: linear-gradient(145deg, #B89576, #967255);
+      box-shadow:
+        0 0 0 4px rgba(184, 149, 118, 0.28),
+        4px 6px 14px rgba(57, 37, 25, 0.25),
+        inset 0 1px 2px rgba(255, 251, 245, 0.5);
+    }
+
+    .neu-knob-held {
+      background: radial-gradient(circle at 38% 36%, #F4E7D9 0%, #E7D5C2 60%, #D9C2AA 100%);
+      box-shadow:
+        6px 10px 22px rgba(57, 37, 25, 0.24),
+        -5px -5px 14px rgba(255, 252, 247, 0.88),
+        inset 0 2px 6px rgba(57, 37, 25, 0.14);
+    }
+
+    .joystick-orbit {
+      background: radial-gradient(circle, rgba(232, 216, 199, 0.6) 0%, rgba(248, 240, 230, 0.15) 70%, transparent 100%);
+    }
+
+    .turntable-plinth {
+      background: linear-gradient(155deg, #EFE2D3 0%, #E8D8C7 55%, #DCC7B2 100%);
+      box-shadow:
+        14px 18px 34px rgba(57, 37, 25, 0.18),
+        -10px -10px 24px rgba(255, 252, 247, 0.88),
+        inset 0 2px 3px rgba(255, 252, 247, 0.75),
+        inset 0 -3px 6px rgba(121, 84, 60, 0.16);
+    }
+
+    .platter-well {
+      background: radial-gradient(circle, #D4BFA8 0%, #DFCCB8 70%, #C7AF95 100%);
+      box-shadow:
+        inset 3px 5px 12px rgba(57, 37, 25, 0.26),
+        inset -2px -2px 8px rgba(255, 252, 247, 0.6);
+    }
+
+    .vinyl-disc {
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #231A14 0px,
+          #231A14 2px,
+          #32261F 3px,
+          #231A14 4px
+        );
+      box-shadow:
+        0 8px 20px rgba(35, 26, 20, 0.42),
+        inset 0 0 0 2px rgba(184, 149, 118, 0.2);
+    }
+
+    .vinyl-sheen {
+      background: conic-gradient(
+        from 35deg,
+        transparent 0deg,
+        rgba(248, 240, 230, 0.09) 28deg,
+        transparent 62deg,
+        transparent 180deg,
+        rgba(248, 240, 230, 0.08) 210deg,
+        transparent 245deg
+      );
+    }
+
+    .bronze-spindle {
+      background: radial-gradient(circle at 35% 30%, #E7D2BC 0%, #B89576 55%, #79543C 100%);
+      box-shadow: 0 2px 5px rgba(35, 26, 20, 0.45);
+    }
+
+    .tonearm-base {
+      background: radial-gradient(circle at 35% 30%, #DFC7AE 0%, #B89576 62%, #79543C 100%);
+      box-shadow:
+        3px 5px 10px rgba(57, 37, 25, 0.28),
+        inset 0 1px 2px rgba(255, 251, 245, 0.7);
+    }
+
+    .tonearm-tube {
+      background: linear-gradient(90deg, #8F6B50 0%, #D9BEA3 45%, #B89576 75%, #79543C 100%);
+      box-shadow: 3px 4px 8px rgba(35, 26, 20, 0.32);
+    }
+
+    .progress-track {
+      box-shadow: inset 0 1px 3px rgba(57, 37, 25, 0.2);
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spinning {
+      animation: spinVinyl 8s linear infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-soft-bronze/30">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin pt-gutter-lg pb-gutter-md overflow-x-hidden relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- A. Top Header with Circular Hamburger Menu -->
+    <header class="w-full flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-2 h-2 rounded-full bg-soft-bronze"></span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm tracking-widest uppercase text-on-surface-variant">JUST MP3</span>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-component="NavigationMenu" type="button" aria-label="Open navigation menu" class="neu-surface w-11 h-11 rounded-full border border-soft-bronze/35 flex flex-col items-center justify-center gap-1">
+        <span class="w-4 h-0.5 rounded-full bg-dark-espresso block"></span>
+        <span class="w-4 h-0.5 rounded-full bg-dark-espresso block"></span>
+        <span class="w-4 h-0.5 rounded-full bg-dark-espresso block"></span>
+      </button>
+    </header>
+
+    <!-- B & C. Vintage Turntable + Subtle Side Waveform Decoration -->
+    <main class="w-full flex flex-col items-center gap-gutter-md my-auto py-gutter-sm">
+      <section aria-label="Vintage Turntable" class="w-full flex items-center justify-center gap-gutter-sm">
+        <div aria-hidden="true" class="flex items-center gap-1 opacity-55">
+          <span class="w-0.5 h-3 rounded-full bg-soft-bronze/60"></span>
+          <span class="w-0.5 h-6 rounded-full bg-soft-bronze/80"></span>
+          <span class="w-0.5 h-10 rounded-full bg-mocha-brown/50"></span>
+          <span class="w-0.5 h-5 rounded-full bg-soft-bronze/75"></span>
+        </div>
+
+        <div data-component="Turntable" class="turntable-plinth relative w-64 h-64 rounded-xl border border-soft-bronze/45 p-gutter-md flex items-center justify-center shrink-0">
+          <span aria-hidden="true" class="absolute top-3 left-3 w-2 h-2 rounded-full bronze-spindle opacity-75"></span>
+          <span aria-hidden="true" class="absolute bottom-3 left-3 w-2 h-2 rounded-full bronze-spindle opacity-75"></span>
+          <span aria-hidden="true" class="absolute bottom-3 right-3 w-2 h-2 rounded-full bronze-spindle opacity-75"></span>
+
+          <div class="platter-well w-52 h-52 rounded-full p-2 flex items-center justify-center relative">
+            <div data-component="VinylRecord" class="vinyl-disc vinyl-spinning w-full h-full rounded-full relative flex items-center justify-center">
+              <div class="vinyl-sheen absolute inset-0 rounded-full pointer-events-none"></div>
+              <div class="w-20 h-20 rounded-full overflow-hidden border-2 border-soft-bronze/70 shadow-md relative flex items-center justify-center">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtEiylZiNuLkLjY4BTEeyw3zzbg_OE-FkLDsFp4fYG932nmKPHIf67DO1BZG0C5jAcxXHV6Zp73Cuh7BGXsBcE1QhXUQTvpQLySlixrLdj4b-IJebi7gGXk8DU7z-Ea1dZa_1ZSKlvPZNBJSZMCrCjvcKJYgeKqozuH2ui9PDVJH0dtL-MJtfvIIA3GXYeeiaLkx5OKpSYInMAdIeZSPJ6Z3RWKcxSsjOL5wpr9e_xRYvGAwvA_wi1ZA" alt="Texas Sun album artwork" class="w-full h-full object-cover">
+                <div class="bronze-spindle absolute w-3.5 h-3.5 rounded-full border border-warm-ivory/70"></div>
+              </div>
+            </div>
+          </div>
+
+          <div data-component="Tonearm" aria-hidden="true" class="absolute top-3 right-3 w-16 h-40 pointer-events-none">
+            <div class="tonearm-base absolute top-0 right-0 w-9 h-9 rounded-full border border-warm-ivory/50 flex items-center justify-center">
+              <div class="w-3.5 h-3.5 rounded-full bg-dark-espresso/80 border border-soft-bronze/60"></div>
+            </div>
+            <div class="tonearm-tube absolute top-5 right-3.5 w-2 h-24 rounded-full origin-top rotate-[22deg]">
+              <div class="absolute -bottom-2.5 -left-1 w-3.5 h-5 rounded-sm bg-dark-espresso border border-soft-bronze/70 rotate-[14deg] shadow-md"></div>
+            </div>
+          </div>
+
+          <div class="absolute bottom-2.5 left-6 flex items-center gap-gutter-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-mocha-brown"></span>
+            <span data-design-text-token="label-sm" class="font-mono text-mono-sm text-dark-espresso">33 RPM</span>
+          </div>
+        </div>
+
+        <div aria-hidden="true" class="flex items-center gap-1 opacity-55">
+          <span class="w-0.5 h-5 rounded-full bg-soft-bronze/75"></span>
+          <span class="w-0.5 h-10 rounded-full bg-mocha-brown/50"></span>
+          <span class="w-0.5 h-6 rounded-full bg-soft-bronze/80"></span>
+          <span class="w-0.5 h-3 rounded-full bg-soft-bronze/60"></span>
+        </div>
+      </section>
+
+      <!-- D. Song Information -->
+      <section data-component="SongInformation" aria-label="Now Playing" class="w-full grid grid-cols-[44px_1fr_44px] items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-component="FavouriteButton" type="button" aria-label="Favourite song" aria-pressed="true" class="neu-surface w-11 h-11 rounded-full border border-soft-bronze/35 flex items-center justify-center text-mocha-brown">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        </button>
+
+        <div class="flex flex-col items-center text-center min-w-0">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-dark-espresso text-balance">Khruangbin</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-mocha-brown text-pretty">Texas Sun</p>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" data-component="MuteButton" type="button" aria-label="Mute audio" aria-pressed="false" class="neu-surface w-11 h-11 rounded-full border border-soft-bronze/35 flex items-center justify-center text-dark-espresso">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">volume_up</span>
+        </button>
+      </section>
+
+      <!-- E. Music Progress Bar -->
+      <section aria-label="Track Progress" class="w-full px-gutter-xs">
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" data-component="ProgressSlider" class="w-full flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="sr-only font-label text-label-sm">Track Progress</span>
+          <div class="progress-track relative w-full h-1.5 rounded-full bg-champagne-beige flex items-center">
+            <div class="h-full w-2/5 rounded-full bg-soft-bronze"></div>
+            <div class="w-4 h-4 -ml-2 rounded-full bg-soft-bronze border-2 border-warm-ivory shadow-md"></div>
+            <input type="range" min="0" max="258" value="102" step="1" aria-label="Playback position" class="sr-only">
+          </div>
+          <div class="flex items-center justify-between w-full">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-mocha-brown tabular-nums">01:42</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-mocha-brown tabular-nums">04:18</span>
+          </div>
+        </label>
+      </section>
+
+      <!-- 4 & 5. Expanded Gesture Joystick + Integrated Volume Adjustment Feedback -->
+      <section aria-label="Volume Adjustment Feedback" class="w-full flex items-center justify-center">
+        <div data-component="GestureJoystick" class="joystick-orbit relative w-56 h-56 rounded-full border border-soft-bronze/30 grid grid-cols-3 grid-rows-3 place-items-center p-gutter-xs">
+          <!-- Top: Active Volume Up -->
+          <div class="col-start-2 row-start-1">
+            <button data-component-id="button-icon-satellite-active" data-component-type="button" data-component-variant="icon" data-component="DirectionalControl" type="button" aria-label="Increasing volume" aria-pressed="true" class="neu-satellite-active w-12 h-12 rounded-full border border-warm-ivory/60 flex items-center justify-center text-warm-ivory">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_up</span>
+            </button>
+          </div>
+
+          <!-- Left: Previous Track -->
+          <div class="col-start-1 row-start-2">
+            <button data-component-id="button-icon-satellite" data-component-type="button" data-component-variant="icon" data-component="DirectionalControl" type="button" aria-label="Previous track" class="neu-satellite w-12 h-12 rounded-full border border-soft-bronze/50 flex items-center justify-center text-dark-espresso">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">skip_previous</span>
+            </button>
+          </div>
+
+          <!-- Center: Held Knob with Integrated Circular Volume Arc & Percentage -->
+          <div class="col-start-2 row-start-2 relative flex items-center justify-center z-10">
+            <!-- VolumeIndicator Circular Arc SVG -->
+            <svg data-component="VolumeIndicator" viewBox="0 0 100 100" aria-hidden="true" class="absolute -inset-2.5 w-25 h-25 -rotate-90 pointer-events-none">
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#E8D8C7" stroke-width="4"></circle>
+              <circle cx="50" cy="50" r="45" fill="none" stroke="#B89576" stroke-width="4" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="90.5"></circle>
+            </svg>
+
+            <div role="status" aria-label="Volume 68 percent" class="neu-knob-held w-20 h-20 rounded-full border-2 border-soft-bronze flex flex-col items-center justify-center gap-0.5 text-dark-espresso">
+              <span class="material-symbols-outlined text-title-md text-mocha-brown" aria-hidden="true">volume_up</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-espresso tabular-nums">68%</span>
+            </div>
+          </div>
+
+          <!-- Right: Next Track -->
+          <div class="col-start-3 row-start-2">
+            <button data-component-id="button-icon-satellite" data-component-type="button" data-component-variant="icon" data-component="DirectionalControl" type="button" aria-label="Next track" class="neu-satellite w-12 h-12 rounded-full border border-soft-bronze/50 flex items-center justify-center text-dark-espresso">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">skip_next</span>
+            </button>
+          </div>
+
+          <!-- Bottom: Volume Down -->
+          <div class="col-start-2 row-start-3">
+            <button data-component-id="button-icon-satellite" data-component-type="button" data-component-variant="icon" data-component="DirectionalControl" type="button" aria-label="Decrease volume" class="neu-satellite w-12 h-12 rounded-full border border-soft-bronze/50 flex items-center justify-center text-dark-espresso">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">volume_down</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. Minimal Bottom Upward Chevron Handle -->
+    <footer class="w-full flex items-center justify-center pt-gutter-xs">
+      <button type="button" aria-label="Show queue details" class="flex flex-col items-center text-mocha-brown/70">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">keyboard_arrow_up</span>
+      </button>
+    </footer>
+
+  </div>
+
+
+</body></html>
+
+<!-- Navigation Menu -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JUST MP3 — Navigation Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F0E6',
+        'champagne-beige': '#E8D8C7',
+        'soft-bronze': '#B89576',
+        'mocha-brown': '#79543C',
+        'dark-espresso': '#392519',
+        'surface': '#F8F0E6',
+        'on-surface': '#392519',
+        'on-surface-variant': '#79543C',
+        'surface-container-low': '#F3E8DC',
+        'surface-container': '#E8D8C7',
+        'surface-container-high': '#DFCCB8',
+        'primary': '#79543C',
+        'on-primary': '#F8F0E6',
+        'secondary': '#B89576',
+        'on-secondary': '#392519',
+        'outline': '#B89576',
+        'outline-variant': '#D4C3BA',
+        'vinyl-black': '#231A14',
+        'vinyl-groove': '#392E28',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '28px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'joystick-emerge': '280ms',
+        'joystick-retract': '200ms',
+        'drawer-enter': '320ms',
+        'vinyl-spin': '8000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'joystick-emerge': '0ms',
+        'joystick-retract': '0ms',
+        'drawer-enter': '0ms',
+        'vinyl-spin': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'joystick-emerge': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'joystick-retract': 'cubic-bezier(0.4, 0, 1, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'vinyl-spin': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&amp;family=Raleway:wght@500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .neu-surface {
+      background: linear-gradient(145deg, #FCF7F0, #EDE0D1);
+      box-shadow:
+        6px 8px 16px rgba(57, 37, 25, 0.14),
+        -5px -5px 14px rgba(255, 252, 247, 0.92),
+        inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .neu-knob-lg {
+      background: radial-gradient(circle at 32% 28%, #FFFBF5 0%, #F5EAE0 55%, #E3D1BE 100%);
+      box-shadow:
+        10px 14px 26px rgba(57, 37, 25, 0.22),
+        -8px -8px 20px rgba(255, 252, 247, 0.95);
+    }
+
+    .turntable-plinth {
+      background: linear-gradient(155deg, #EFE2D3 0%, #E8D8C7 55%, #DCC7B2 100%);
+      box-shadow:
+        14px 18px 34px rgba(57, 37, 25, 0.18),
+        -10px -10px 24px rgba(255, 252, 247, 0.88);
+    }
+
+    .platter-well {
+      background: radial-gradient(circle, #D4BFA8 0%, #DFCCB8 70%, #C7AF95 100%);
+    }
+
+    .vinyl-disc {
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          #231A14 0px,
+          #231A14 2px,
+          #32261F 3px,
+          #231A14 4px
+        );
+    }
+
+    .drawer-glass {
+      background: linear-gradient(160deg, rgba(248, 240, 230, 0.96) 0%, rgba(232, 216, 199, 0.94) 100%);
+      box-shadow:
+        -16px 0 40px rgba(57, 37, 25, 0.24),
+        inset 1px 0 1px rgba(255, 252, 247, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-soft-bronze/30">
+  <div class="min-h-[884px] w-full max-w-md mx-auto flex flex-col justify-between px-page-margin pt-gutter-lg pb-gutter-md overflow-x-hidden relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Background Player (Softly Dimmed & Recessed Behind Open Drawer) -->
+    <div aria-hidden="true" class="flex flex-col justify-between min-h-[884px] blur-[2px] pointer-events-none select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+      <header class="w-full flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 rounded-full bg-soft-bronze"></span>
+          <span class="font-label text-label-sm tracking-widest uppercase text-dark-espresso">JUST MP3</span>
+        </div>
+        <div class="neu-surface w-11 h-11 rounded-full"></div>
+      </header>
+
+      <main class="w-full flex flex-col items-center gap-section my-auto py-gutter-md">
+        <div class="turntable-plinth w-72 h-72 rounded-xl border border-soft-bronze/45 p-gutter-md flex items-center justify-center">
+          <div class="platter-well w-56 h-56 rounded-full p-2 flex items-center justify-center">
+            <div class="vinyl-disc w-full h-full rounded-full flex items-center justify-center">
+              <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-soft-bronze/70">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtEiylZiNuLkLjY4BTEeyw3zzbg_OE-FkLDsFp4fYG932nmKPHIf67DO1BZG0C5jAcxXHV6Zp73Cuh7BGXsBcE1QhXUQTvpQLySlixrLdj4b-IJebi7gGXk8DU7z-Ea1dZa_1ZSKlvPZNBJSZMCrCjvcKJYgeKqozuH2ui9PDVJH0dtL-MJtfvIIA3GXYeeiaLkx5OKpSYInMAdIeZSPJ6Z3RWKcxSsjOL5wpr9e_xRYvGAwvA_wi1ZA" alt class="w-full h-full object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center text-center">
+          <p class="font-display text-display-lg-mobile text-dark-espresso">Khruangbin</p>
+          <p class="font-body text-body-md text-mocha-brown">Texas Sun</p>
+        </div>
+
+        <div class="w-full h-1.5 rounded-full bg-champagne-beige"></div>
+
+        <div class="neu-knob-lg w-24 h-24 rounded-full border-2 border-soft-bronze/60 flex items-center justify-center">
+          <span class="material-symbols-outlined text-display-lg text-dark-espresso">pause</span>
+        </div>
+      </main>
+
+      <footer class="w-full flex justify-center">
+        <span class="material-symbols-outlined text-headline-md text-mocha-brown">keyboard_arrow_up</span>
+      </footer>
+    </div>
+
+    <!-- Scrim Overlay -->
+    <div aria-hidden="true" class="absolute inset-0 bg-dark-espresso/20 backdrop-blur-xs z-20"></div>
+
+    <!-- 10. SCREEN 4: Expanded Navigation Menu Drawer -->
+    <aside data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" data-component="NavigationMenu" aria-label="JUST MP3 Navigation Menu" class="drawer-glass absolute top-0 right-0 bottom-0 w-80 z-30 border-l border-soft-bronze/45 backdrop-blur-md flex flex-col justify-between p-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Drawer Header -->
+        <header class="flex items-center justify-between pb-gutter-md border-b border-soft-bronze/30">
+          <div class="flex flex-col">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-espresso">JUST MP3</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-mocha-brown">Vintage Audio Player</span>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close navigation menu" class="neu-surface w-11 h-11 rounded-full border border-soft-bronze/35 flex items-center justify-center text-dark-espresso active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Primary Navigation Links -->
+        <nav aria-label="Main Destinations" class="flex flex-col gap-gutter-xs">
+          <a href="../home-normal/HomeNormal.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-md bg-champagne-beige text-dark-espresso border border-soft-bronze/40 shadow-sm">
+            <span class="material-symbols-outlined text-title-md text-mocha-brown" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Home</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-md text-dark-espresso hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-mocha-brown" aria-hidden="true">library_music</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Library</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-md text-dark-espresso hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-mocha-brown" aria-hidden="true">queue_music</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Playlists</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-md text-dark-espresso hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-mocha-brown" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Favourite Songs</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-md text-dark-espresso hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-mocha-brown" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Recently Played</span>
+          </a>
+
+          <div class="my-gutter-xs border-t border-soft-bronze/25"></div>
+
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-md text-dark-espresso hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-mocha-brown" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded-md text-dark-espresso hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-mocha-brown" aria-hidden="true">info</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">About</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Mini Now-Playing Footer Inside Drawer -->
+      <div class="pt-gutter-md border-t border-soft-bronze/30 flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBtEiylZiNuLkLjY4BTEeyw3zzbg_OE-FkLDsFp4fYG932nmKPHIf67DO1BZG0C5jAcxXHV6Zp73Cuh7BGXsBcE1QhXUQTvpQLySlixrLdj4b-IJebi7gGXk8DU7z-Ea1dZa_1ZSKlvPZNBJSZMCrCjvcKJYgeKqozuH2ui9PDVJH0dtL-MJtfvIIA3GXYeeiaLkx5OKpSYInMAdIeZSPJ6Z3RWKcxSsjOL5wpr9e_xRYvGAwvA_wi1ZA" alt="Texas Sun" class="w-10 h-10 rounded-full object-cover border border-soft-bronze/60">
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-espresso truncate">Texas Sun</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-mocha-brown truncate">Khruangbin</span>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+
+</body></html>
