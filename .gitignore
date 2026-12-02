@@ -28,3 +28,4 @@ Thumbs.db
 
 # Keep local music files out of GitHub
 public/songs/
+*.mp3

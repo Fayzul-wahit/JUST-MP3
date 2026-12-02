@@ -5,13 +5,15 @@ import defaultVinylLabel from '../assets/default-vinyl-label.svg';
  * Artwork paths default to null (which renders defaultVinylLabel) until cover
  * images are added to public/artwork/.
  */
+const SONGS_BASE = `${import.meta.env.BASE_URL}songs/`;
+
 export const SONGS = [
   {
     id: 'aaluma-doluma',
     title: 'Aaluma Doluma',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/Aaluma-Doluma.mp3',
+    audio: `${SONGS_BASE}Aaluma-Doluma.mp3`,
     artwork: null,
   },
   {
@@ -19,7 +21,7 @@ export const SONGS = [
     title: 'Arasan Theme',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/Arasan-Theme-MassTamilan.dev.mp3',
+    audio: `${SONGS_BASE}Arasan-Theme-MassTamilan.dev.mp3`,
     artwork: null,
   },
   {
@@ -27,7 +29,7 @@ export const SONGS = [
     title: 'Ethana Saami',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/Ethana Saami.mp3',
+    audio: `${SONGS_BASE}Ethana Saami.mp3`,
     artwork: null,
   },
   {
@@ -35,7 +37,7 @@ export const SONGS = [
     title: 'God Mode',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/God-Mode-MassTamilan.dev.mp3',
+    audio: `${SONGS_BASE}God-Mode-MassTamilan.dev.mp3`,
     artwork: null,
   },
   {
@@ -43,7 +45,7 @@ export const SONGS = [
     title: 'Jigar',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/Jigar.mp3',
+    audio: `${SONGS_BASE}Jigar.mp3`,
     artwork: null,
   },
   {
@@ -51,7 +53,7 @@ export const SONGS = [
     title: 'Ka Ka Ka Po',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/Ka-Ka-Ka-Po.mp3',
+    audio: `${SONGS_BASE}Ka-Ka-Ka-Po.mp3`,
     artwork: null,
   },
   {
@@ -59,7 +61,7 @@ export const SONGS = [
     title: 'Kannukulla',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/Kannukulla.mp3',
+    audio: `${SONGS_BASE}Kannukulla.mp3`,
     artwork: null,
   },
   {
@@ -67,7 +69,7 @@ export const SONGS = [
     title: 'Nallaru Po',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/Nallaru Po.mp3',
+    audio: `${SONGS_BASE}Nallaru Po.mp3`,
     artwork: null,
   },
   {
@@ -75,7 +77,7 @@ export const SONGS = [
     title: 'Para Para',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/Para-Para.mp3',
+    audio: `${SONGS_BASE}Para-Para.mp3`,
     artwork: null,
   },
   {
@@ -83,7 +85,7 @@ export const SONGS = [
     title: 'Powerhouse',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/Powerhouse.mp3',
+    audio: `${SONGS_BASE}Powerhouse.mp3`,
     artwork: null,
   },
   {
@@ -91,7 +93,7 @@ export const SONGS = [
     title: 'The One',
     artist: 'Unknown Artist',
     album: '',
-    audio: '/songs/The One.mp3',
+    audio: `${SONGS_BASE}The One.mp3`,
     artwork: null,
   },
 ];
