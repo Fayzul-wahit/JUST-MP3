@@ -41,12 +41,13 @@
 }
 
 .turntable-plinth {
+  --turntable-size: clamp(184px, 31dvh, 288px);
   position: relative;
-  width: 288px;
-  height: 288px;
+  width: var(--turntable-size);
+  height: var(--turntable-size);
   border-radius: var(--radius-xl);
   border: 1px solid rgba(184, 149, 118, 0.45);
-  padding: var(--space-md);
+  padding: calc(var(--turntable-size) * 0.055);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -63,8 +64,7 @@
 }
 
 .turntable-plinth.is-compact {
-  width: 256px;
-  height: 256px;
+  --turntable-size: clamp(168px, 27dvh, 256px);
 }
 
 .bronze-spindle {
@@ -96,10 +96,10 @@
 }
 
 .platter-well {
-  width: 224px;
-  height: 224px;
+  width: calc(var(--turntable-size) * 0.78);
+  height: calc(var(--turntable-size) * 0.78);
   border-radius: var(--radius-full);
-  padding: 8px;
+  padding: calc(var(--turntable-size) * 0.028);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -114,8 +114,8 @@
 }
 
 .turntable-plinth.is-compact .platter-well {
-  width: 208px;
-  height: 208px;
+  width: calc(var(--turntable-size) * 0.81);
+  height: calc(var(--turntable-size) * 0.81);
 }
 
 .vinyl-disc {
@@ -155,8 +155,8 @@
 }
 
 .vinyl-label {
-  width: 96px;
-  height: 96px;
+  width: calc(var(--turntable-size) * 0.335);
+  height: calc(var(--turntable-size) * 0.335);
   border-radius: var(--radius-full);
   overflow: hidden;
   border: 2px solid rgba(184, 149, 118, 0.7);
@@ -172,8 +172,8 @@
 }
 
 .turntable-plinth.is-compact .vinyl-label {
-  width: 80px;
-  height: 80px;
+  width: calc(var(--turntable-size) * 0.315);
+  height: calc(var(--turntable-size) * 0.315);
 }
 
 .vinyl-artwork {
@@ -281,7 +281,7 @@
   top: 24px;
   right: 16px;
   width: 8px;
-  height: 112px;
+  height: calc(var(--turntable-size) * 0.385);
   border-radius: var(--radius-full);
   transform-origin: top center;
   transform: rotate(22deg);
@@ -299,7 +299,7 @@
 .turntable-plinth.is-compact .tonearm-arm {
   top: 20px;
   right: 14px;
-  height: 96px;
+  height: calc(var(--turntable-size) * 0.375);
 }
 
 .tonearm-headshell {

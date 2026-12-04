@@ -27,8 +27,8 @@
 .song-artist {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 28px;
-  line-height: 34px;
+  font-size: clamp(20px, 3dvh, 28px);
+  line-height: 1.2;
   letter-spacing: -0.25px;
   font-weight: 700;
   color: var(--color-dark-espresso);

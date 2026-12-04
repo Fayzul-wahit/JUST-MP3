@@ -15,11 +15,20 @@ export function Joystick({
   onAdjustVolume,
 }) {
   const volumeIcon = volume === 0 ? 'volume_off' : activeDirection === 'down' ? 'volume_down' : 'volume_up';
+  const hasLockedDirection = Boolean(activeDirection);
+
+  const satelliteClass = (dir) => {
+    const isActive = activeDirection === dir;
+    const isDimmed = hasLockedDirection && !isActive;
+    return `joystick-satellite joystick-satellite-enter ${
+      isActive ? 'neu-satellite-active is-active' : 'neu-satellite'
+    }${isDimmed ? ' is-dimmed' : ''}`;
+  };
 
   return (
     <section
       aria-label={isExpanded ? 'Expanded Gesture Joystick' : 'Playback Control'}
-      className="joystick-section"
+      className={`joystick-section${isExpanded ? ' is-expanded' : ''}`}
     >
       {!isExpanded ? (
         <div data-component="GestureJoystick" className="joystick-normal-wrap">
@@ -50,7 +59,6 @@ export function Joystick({
           data-component="GestureJoystick"
           className="joystick-orbit joystick-orbit-enter"
           onContextMenu={(event) => event.preventDefault()}
-          {...pointerHandlers}
         >
           {/* Top: Volume Up */}
           <div className="joystick-slot-top">
@@ -59,10 +67,9 @@ export function Joystick({
               data-component="DirectionalControl"
               aria-label={activeDirection === 'up' ? 'Increasing volume' : 'Increase volume'}
               aria-pressed={activeDirection === 'up'}
-              onClick={() => onAdjustVolume?.(5)}
-              className={`joystick-satellite joystick-satellite-enter ${
-                activeDirection === 'up' ? 'neu-satellite-active is-active' : 'neu-satellite'
-              }`}
+              disabled={hasLockedDirection && activeDirection !== 'up'}
+              onClick={() => onAdjustVolume?.(10)}
+              className={satelliteClass('up')}
             >
               <span className="material-symbols-outlined joystick-satellite-icon" aria-hidden="true">
                 volume_up
@@ -77,10 +84,9 @@ export function Joystick({
               data-component="DirectionalControl"
               aria-label="Previous track"
               aria-pressed={activeDirection === 'left'}
+              disabled={hasLockedDirection && activeDirection !== 'left'}
               onClick={onStepPrevious}
-              className={`joystick-satellite joystick-satellite-enter ${
-                activeDirection === 'left' ? 'neu-satellite-active is-active' : 'neu-satellite'
-              }`}
+              className={satelliteClass('left')}
             >
               <span className="material-symbols-outlined joystick-satellite-icon" aria-hidden="true">
                 skip_previous
@@ -134,10 +140,9 @@ export function Joystick({
               data-component="DirectionalControl"
               aria-label="Next track"
               aria-pressed={activeDirection === 'right'}
+              disabled={hasLockedDirection && activeDirection !== 'right'}
               onClick={onStepNext}
-              className={`joystick-satellite joystick-satellite-enter ${
-                activeDirection === 'right' ? 'neu-satellite-active is-active' : 'neu-satellite'
-              }`}
+              className={satelliteClass('right')}
             >
               <span className="material-symbols-outlined joystick-satellite-icon" aria-hidden="true">
                 skip_next
@@ -152,10 +157,9 @@ export function Joystick({
               data-component="DirectionalControl"
               aria-label={activeDirection === 'down' ? 'Decreasing volume' : 'Decrease volume'}
               aria-pressed={activeDirection === 'down'}
-              onClick={() => onAdjustVolume?.(-5)}
-              className={`joystick-satellite joystick-satellite-enter ${
-                activeDirection === 'down' ? 'neu-satellite-active is-active' : 'neu-satellite'
-              }`}
+              disabled={hasLockedDirection && activeDirection !== 'down'}
+              onClick={() => onAdjustVolume?.(-10)}
+              className={satelliteClass('down')}
             >
               <span className="material-symbols-outlined joystick-satellite-icon" aria-hidden="true">
                 volume_down
@@ -167,4 +171,3 @@ export function Joystick({
     </section>
   );
 }
-

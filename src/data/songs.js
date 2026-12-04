@@ -1,100 +1,99 @@
 import defaultVinylLabel from '../assets/default-vinyl-label.svg';
 
-/**
- * Stage 1 local song catalog.
- * Artwork paths default to null (which renders defaultVinylLabel) until cover
- * images are added to public/artwork/.
- */
 const SONGS_BASE = `${import.meta.env.BASE_URL}songs/`;
+const ARTWORK_BASE = `${import.meta.env.BASE_URL}artwork/`;
 
+/**
+ * Stage 1 local song catalog with metadata and cover artwork.
+ */
 export const SONGS = [
   {
     id: 'aaluma-doluma',
     title: 'Aaluma Doluma',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'Anirudh Ravichander, Badshah',
+    album: 'Vedalam',
     audio: `${SONGS_BASE}Aaluma-Doluma.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}aaluma-doluma.jpg`,
   },
   {
     id: 'arasan-theme',
     title: 'Arasan Theme',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'Anirudh Ravichander',
+    album: 'Arasan',
     audio: `${SONGS_BASE}Arasan-Theme-MassTamilan.dev.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}arasan-theme.jpg`,
   },
   {
     id: 'ethana-saami',
     title: 'Ethana Saami',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'G. V. Prakash Kumar, Pushpavanam Kuppusamy',
+    album: 'Idli Kadai',
     audio: `${SONGS_BASE}Ethana Saami.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}ethana-saami.jpg`,
   },
   {
     id: 'god-mode',
     title: 'God Mode',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'Sai Abhyankkar, Gana Muthu',
+    album: 'Karuppu',
     audio: `${SONGS_BASE}God-Mode-MassTamilan.dev.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}god-mode.jpg`,
   },
   {
     id: 'jigar',
     title: 'Jigar',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'Pradeep Kumar',
+    album: 'Jigarthanda',
     audio: `${SONGS_BASE}Jigar.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}jigar.jpg`,
   },
   {
     id: 'ka-ka-ka-po',
     title: 'Ka Ka Ka Po',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'Santhosh Narayanan, Ananthu & Meenakshi',
+    album: 'Kadhalum Kadanthu Pogum',
     audio: `${SONGS_BASE}Ka-Ka-Ka-Po.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}ka-ka-ka-po.jpg`,
   },
   {
     id: 'kannukulla',
     title: 'Kannukulla',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'Sai Abhyankkar, Jonita Gandhi',
+    album: 'Dude',
     audio: `${SONGS_BASE}Kannukulla.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}kannukulla.jpg`,
   },
   {
     id: 'nallaru-po',
     title: 'Nallaru Po',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'Sai Abhyankkar, Tippu, Mohit Chauhan',
+    album: 'Dude',
     audio: `${SONGS_BASE}Nallaru Po.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}nallaru-po.jpg`,
   },
   {
     id: 'para-para',
     title: 'Para Para',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'G. V. Prakash Kumar',
+    album: 'Neerparavai',
     audio: `${SONGS_BASE}Para-Para.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}para-para.jpg`,
   },
   {
     id: 'powerhouse',
     title: 'Powerhouse',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'Anirudh Ravichander, Arivu',
+    album: 'Coolie',
     audio: `${SONGS_BASE}Powerhouse.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}powerhouse.jpg`,
   },
   {
     id: 'the-one',
     title: 'The One',
-    artist: 'Unknown Artist',
-    album: '',
+    artist: 'Sid Sriram, Santhosh Narayanan, SVDP',
+    album: 'Retro',
     audio: `${SONGS_BASE}The One.mp3`,
-    artwork: null,
+    artwork: `${ARTWORK_BASE}the-one.jpg`,
   },
 ];
 

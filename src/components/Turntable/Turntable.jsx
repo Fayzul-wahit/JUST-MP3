@@ -43,6 +43,7 @@ export function Turntable({ artwork, title, isPlaying, isCompact = false }) {
             {/* Album Artwork Center Label */}
             <div className="vinyl-label">
               <img
+                key={labelSrc}
                 src={labelSrc}
                 alt={title ? `${title} album artwork` : 'Vinyl center label'}
                 className="vinyl-artwork"

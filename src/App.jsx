@@ -95,7 +95,7 @@ export function App() {
                   isExpanded={joystick.isExpanded}
                   isAdjustingVolume={joystick.isAdjustingVolume}
                   activeDirection={joystick.activeDirection}
-                  volume={player.isMuted ? 0 : player.volume}
+                  volume={player.isMuted ? 0 : joystick.displayVolume}
                   knobOffset={joystick.knobOffset}
                   pointerHandlers={joystick.pointerHandlers}
                   onTogglePlay={player.togglePlay}

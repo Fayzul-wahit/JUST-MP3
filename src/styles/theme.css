@@ -169,41 +169,46 @@ button {
 
 /* App Shell */
 .app-viewport {
-  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
   width: 100%;
   background: radial-gradient(circle at 50% 28%, #FCF7F0 0%, var(--color-surface) 65%, #F2E6D8 100%);
   display: flex;
   justify-content: center;
+  overflow: hidden;
 }
 
 .player-shell {
-  min-height: 100dvh;
+  height: 100dvh;
+  max-height: 100dvh;
   width: 100%;
   max-width: 28rem; /* 448px / max-w-md */
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: var(--space-lg) var(--page-margin) var(--space-md);
+  padding: max(12px, env(safe-area-inset-top)) var(--page-margin) max(10px, env(safe-area-inset-bottom));
   overflow-x: hidden;
+  overflow-y: auto;
   position: relative;
 }
 
 .player-stage {
   width: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-section);
+  gap: clamp(8px, 2dvh, var(--space-section));
   margin: auto 0;
-  padding: var(--space-md) 0;
+  padding: clamp(4px, 0.8dvh, var(--space-md)) 0;
   transition: gap var(--duration-joystick-emerge) var(--ease-joystick-emerge),
     padding var(--duration-joystick-emerge) var(--ease-joystick-emerge);
 }
 
 .player-stage.is-joystick-expanded {
-  gap: var(--space-md);
-  padding: var(--space-sm) 0;
+  gap: clamp(6px, 1.4dvh, var(--space-md));
+  padding: clamp(2px, 0.5dvh, var(--space-sm)) 0;
 }
 
 /* Header */

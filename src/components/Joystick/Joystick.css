@@ -6,8 +6,12 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--space-sm) 0;
-  min-height: 224px;
+  padding: clamp(2px, 0.6dvh, var(--space-sm)) 0;
+  min-height: clamp(82px, 11.5dvh, 108px);
+}
+
+.joystick-section.is-expanded {
+  min-height: clamp(172px, 24dvh, 224px);
 }
 
 .joystick-normal-wrap {
@@ -18,8 +22,8 @@
 }
 
 .joystick-center-btn {
-  width: 96px;
-  height: 96px;
+  width: clamp(76px, 11dvh, 96px);
+  height: clamp(76px, 11dvh, 96px);
   border-radius: var(--radius-full);
   border: 2px solid rgba(184, 149, 118, 0.6);
   display: flex;
@@ -51,8 +55,8 @@
 /* Expanded Hold Orbit */
 .joystick-orbit {
   position: relative;
-  width: 224px;
-  height: 224px;
+  width: clamp(172px, 24dvh, 224px);
+  height: clamp(172px, 24dvh, 224px);
   border-radius: var(--radius-full);
   border: 1px solid rgba(184, 149, 118, 0.28);
   display: grid;
@@ -101,8 +105,8 @@
 }
 
 .joystick-satellite {
-  width: 48px;
-  height: 48px;
+  width: clamp(40px, 5.5dvh, 48px);
+  height: clamp(40px, 5.5dvh, 48px);
   border-radius: var(--radius-full);
   border: 1px solid rgba(184, 149, 118, 0.5);
   display: flex;
@@ -111,6 +115,7 @@
   color: var(--color-dark-espresso);
   transition:
     transform var(--duration-state-change) var(--ease-state-change),
+    opacity var(--duration-state-change) var(--ease-state-change),
     background var(--duration-state-change) var(--ease-state-change),
     color var(--duration-state-change) var(--ease-state-change),
     box-shadow var(--duration-state-change) var(--ease-state-change);
@@ -120,6 +125,12 @@
   border-color: rgba(248, 240, 230, 0.6);
   color: var(--color-warm-ivory);
   transform: scale(1.06);
+}
+
+.joystick-satellite.is-dimmed {
+  opacity: 0.3;
+  pointer-events: none;
+  cursor: default;
 }
 
 .joystick-satellite:focus-visible {
@@ -132,8 +143,8 @@
 }
 
 .joystick-held-knob {
-  width: 80px;
-  height: 80px;
+  width: clamp(64px, 9dvh, 80px);
+  height: clamp(64px, 9dvh, 80px);
   border-radius: var(--radius-full);
   border: 2px solid var(--color-soft-bronze);
   display: flex;
