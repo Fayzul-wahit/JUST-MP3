@@ -1,0 +1,32 @@
+[33mcommit 2533e0187cbf388150eb2e06a4a729e86b9cdd9e[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Fayzul-wahit <fayzulwahit1205@gmail.com>
+Date:   Fri Dec 4 21:35:54 2026 +0530
+
+    Describe what you updated
+
+ .github/workflows/deploy.yml           |   5 [32m+[m
+ index.html                             |   2 [32m+[m[31m-[m
+ public/artwork/aaluma-doluma.jpg       | Bin [31m0[m -> [32m79031[m bytes
+ public/artwork/arasan-theme.jpg        | Bin [31m0[m -> [32m34170[m bytes
+ public/artwork/ethana-saami.jpg        | Bin [31m0[m -> [32m52897[m bytes
+ public/artwork/god-mode.jpg            | Bin [31m0[m -> [32m59418[m bytes
+ public/artwork/jigar.jpg               | Bin [31m0[m -> [32m83041[m bytes
+ public/artwork/ka-ka-ka-po.jpg         | Bin [31m0[m -> [32m96436[m bytes
+ public/artwork/kannukulla.jpg          | Bin [31m0[m -> [32m82535[m bytes
+ public/artwork/nallaru-po.jpg          | Bin [31m0[m -> [32m82535[m bytes
+ public/artwork/para-para.jpg           | Bin [31m0[m -> [32m38526[m bytes
+ public/artwork/powerhouse.jpg          | Bin [31m0[m -> [32m75418[m bytes
+ public/artwork/the-one.jpg             | Bin [31m0[m -> [32m57428[m bytes
+ src/App.css                            |   3 [32m+[m[31m-[m
+ src/App.jsx                            |   2 [32m+[m[31m-[m
+ src/components/Joystick/Joystick.css   |  31 [32m+++[m[31m-[m
+ src/components/Joystick/Joystick.jsx   |  37 [32m++[m[31m--[m
+ src/components/SongInfo/SongInfo.css   |   4 [32m+[m[31m-[m
+ src/components/Turntable/Turntable.css |  32 [32m++[m[31m--[m
+ src/components/Turntable/Turntable.jsx |   1 [32m+[m
+ src/data/songs.js                      |  75 [32m++++[m[31m----[m
+ src/hooks/useJoystick.js               | 325 [32m+++++++++++++++++[m[31m----------------[m
+ src/player/AudioEngine.js              |  25 [32m++[m[31m-[m
+ src/styles/theme.css                   |  19 [32m+[m[31m-[m
+ src_zip.zip                            | Bin [31m0[m -> [32m29394[m bytes
+ 25 files changed, 304 insertions(+), 257 deletions(-)

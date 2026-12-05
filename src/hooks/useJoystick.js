@@ -1,19 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-const TAP_MAX_DURATION_MS = 200;
-const TAP_MAX_MOVE_PX = 10;
-const HOLD_DELAY_MS = 310;
-const DIRECTION_LOCK_THRESHOLD_PX = 18;
+const HOLD_DELAY_MS = 220;
+const DRAG_THRESHOLD_PX = 18;
 const MAX_KNOB_OFFSET_PX = 14;
-const VOLUME_STEP_PERCENT = 10;
+const VERTICAL_STEP_PX = 5;   // pixels of drag needed per 1% volume step
 
-/**
- * Signature Gesture Joystick hook.
- * - Short tap (<200ms, <10px): toggles Play/Pause only.
- * - Long press (>300ms): expands joystick without triggering Play/Pause.
- * - Drag >= 18px: locks a single direction; fades/disables the other 3.
- * - Pointer release: executes locked action once, collapses, and resets state.
- */
 export function useJoystick({
   volume,
   onTogglePlay,
@@ -21,40 +12,38 @@ export function useJoystick({
   onNext,
   onPrevious,
 }) {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded]           = useState(false);
   const [isAdjustingVolume, setIsAdjustingVolume] = useState(false);
-  const [activeDirection, setActiveDirection] = useState(null);
-  const [previewVolume, setPreviewVolume] = useState(volume);
-  const [knobOffset, setKnobOffset] = useState({ x: 0, y: 0 });
+  const [activeDirection, setActiveDirection]  = useState(null);
+  const [knobOffset, setKnobOffset]            = useState({ x: 0, y: 0 });
+  const [isCancelled, setIsCancelled]          = useState(false);
 
   const holdTimerRef = useRef(null);
+
+  // Always mirrors the latest volume prop — never written manually
   const volumeRef = useRef(volume);
   volumeRef.current = volume;
 
-  const callbacksRef = useRef({
-    onTogglePlay,
-    onChangeVolume,
-    onNext,
-    onPrevious,
-  });
-  callbacksRef.current = {
-    onTogglePlay,
-    onChangeVolume,
-    onNext,
-    onPrevious,
-  };
+  // Stable callback refs — never go stale inside useCallback
+  const onChangeVolumeRef = useRef(onChangeVolume);
+  onChangeVolumeRef.current = onChangeVolume;
+  const onNextRef = useRef(onNext);
+  onNextRef.current = onNext;
+  const onPreviousRef = useRef(onPrevious);
+  onPreviousRef.current = onPrevious;
+  const onTogglePlayRef = useRef(onTogglePlay);
+  onTogglePlayRef.current = onTogglePlay;
 
-  const gestureRef = useRef({
+  const pointerStateRef = useRef({
     active: false,
     pointerId: null,
     startX: 0,
     startY: 0,
-    startTime: 0,
-    maxDistance: 0,
     expanded: false,
-    lockedDirection: null,
-    targetVolume: volume,
-    actionExecuted: false,
+    cancelled: false,
+    trackActionTriggered: false,
+    lastVerticalY: 0,
+    lockedDirection: null,   // once a direction locks, it stays locked
   });
 
   const clearHoldTimer = useCallback(() => {
@@ -66,184 +55,163 @@ export function useJoystick({
 
   const resetGesture = useCallback(() => {
     clearHoldTimer();
-    gestureRef.current = {
+    pointerStateRef.current = {
       active: false,
       pointerId: null,
       startX: 0,
       startY: 0,
-      startTime: 0,
-      maxDistance: 0,
       expanded: false,
+      cancelled: false,
+      trackActionTriggered: false,
+      lastVerticalY: 0,
       lockedDirection: null,
-      targetVolume: volumeRef.current,
-      actionExecuted: false,
     };
     setIsExpanded(false);
     setIsAdjustingVolume(false);
     setActiveDirection(null);
-    setPreviewVolume(volumeRef.current);
     setKnobOffset({ x: 0, y: 0 });
+    setIsCancelled(false);
   }, [clearHoldTimer]);
 
-  const handleGlobalPointerMove = useCallback((event) => {
-    const g = gestureRef.current;
-    if (!g.active || g.pointerId !== event.pointerId) return;
+  useEffect(() => () => clearHoldTimer(), [clearHoldTimer]);
 
-    const dx = event.clientX - g.startX;
-    const dy = event.clientY - g.startY;
-    const distance = Math.hypot(dx, dy);
-    if (distance > g.maxDistance) {
-      g.maxDistance = distance;
-    }
-
-    // Cancel pending tap if user moves past 10px before hold completes
-    if (!g.expanded) {
-      return;
-    }
-
-    const clampedScale = distance > 0 ? Math.min(1, MAX_KNOB_OFFSET_PX / distance) : 0;
-    setKnobOffset({
-      x: Math.round(dx * clampedScale),
-      y: Math.round(dy * clampedScale),
-    });
-
-    // Lock exactly one direction once drag crosses >= 18px (>= 15px threshold)
-    if (!g.lockedDirection && distance >= DIRECTION_LOCK_THRESHOLD_PX) {
-      const dir =
-        Math.abs(dx) >= Math.abs(dy)
-          ? dx > 0
-            ? 'right'
-            : 'left'
-          : dy < 0
-            ? 'up'
-            : 'down';
-
-      g.lockedDirection = dir;
-      setActiveDirection(dir);
-
-      if (dir === 'up' || dir === 'down') {
-        const delta = dir === 'up' ? VOLUME_STEP_PERCENT : -VOLUME_STEP_PERCENT;
-        const nextVol = Math.min(100, Math.max(0, volumeRef.current + delta));
-        g.targetVolume = nextVol;
-        setPreviewVolume(nextVol);
-        setIsAdjustingVolume(true);
-      } else {
-        setIsAdjustingVolume(false);
-      }
-    }
+  // Safe volume change — reads ref (always current), calls player
+  const changeVolume = useCallback((delta) => {
+    const next = Math.min(100, Math.max(0, volumeRef.current + delta));
+    onChangeVolumeRef.current?.(next);
   }, []);
 
-  const detachWindowListeners = useCallback(() => {
-    window.removeEventListener('pointermove', handleGlobalPointerMove);
-    window.removeEventListener('pointerup', handleGlobalPointerUp);
-    window.removeEventListener('pointercancel', handleGlobalPointerCancel);
-  }, [handleGlobalPointerMove]);
+  const onPointerDown = useCallback((event) => {
+    if (event.button !== undefined && event.button !== 0) return;
 
-  function handleGlobalPointerUp(event) {
-    const g = gestureRef.current;
-    if (!g.active || g.pointerId !== event.pointerId) return;
+    const state = pointerStateRef.current;
+    state.active             = true;
+    state.pointerId          = event.pointerId;
+    state.startX             = event.clientX;
+    state.startY             = event.clientY;
+    state.expanded           = false;
+    state.cancelled          = false;
+    state.trackActionTriggered = false;
+    state.lastVerticalY      = event.clientY;
+    state.lockedDirection    = null;
 
-    const elapsed = Date.now() - g.startTime;
-    const wasExpanded = g.expanded;
-    const locked = g.lockedDirection;
-    const maxDist = g.maxDistance;
-    const targetVol = g.targetVolume;
-    const alreadyExecuted = g.actionExecuted;
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* ignore */ }
 
-    g.actionExecuted = true;
-    detachWindowListeners();
-    resetGesture();
+    clearHoldTimer();
+    holdTimerRef.current = window.setTimeout(() => {
+      if (!pointerStateRef.current.active) return;
+      pointerStateRef.current.expanded = true;
+      setIsExpanded(true);
+    }, HOLD_DELAY_MS);
+  }, [clearHoldTimer]);
 
-    if (alreadyExecuted) return;
+  const onPointerMove = useCallback((event) => {
+    const state = pointerStateRef.current;
+    if (!state.active || state.pointerId !== event.pointerId) return;
 
-    if (!wasExpanded) {
-      // Short tap only: < 200ms and < 10px movement
-      if (elapsed < TAP_MAX_DURATION_MS && maxDist < TAP_MAX_MOVE_PX) {
-        callbacksRef.current.onTogglePlay?.();
+    const dx       = event.clientX - state.startX;
+    const dy       = event.clientY - state.startY;
+    const distance = Math.hypot(dx, dy);
+
+    // Expand on fast drag even before hold timer fires
+    if (!state.expanded) {
+      if (distance > DRAG_THRESHOLD_PX) {
+        clearHoldTimer();
+        state.expanded = true;
+        setIsExpanded(true);
+      } else {
+        return;
       }
+    }
+
+    // Move the knob visual (clamped)
+    const scale = distance > 0 ? Math.min(1, MAX_KNOB_OFFSET_PX / distance) : 0;
+    setKnobOffset({ x: Math.round(dx * scale), y: Math.round(dy * scale) });
+
+    // ── Cancel zone: return to center ───────────────────────────────
+    if (distance < DRAG_THRESHOLD_PX) {
+      state.cancelled = true;
+      state.lockedDirection = null;
+      setActiveDirection(null);
+      setIsAdjustingVolume(false);
+      setIsCancelled(true);
       return;
     }
 
-    // Long press released: execute locked direction action once (never Play/Pause)
-    if (locked === 'right') {
-      callbacksRef.current.onNext?.();
-    } else if (locked === 'left') {
-      callbacksRef.current.onPrevious?.();
-    } else if (locked === 'up' || locked === 'down') {
-      callbacksRef.current.onChangeVolume?.(targetVol);
+    state.cancelled = false;
+    setIsCancelled(false);
+
+    // ── Lock direction on first meaningful move ──────────────────────
+    if (!state.lockedDirection) {
+      state.lockedDirection = Math.abs(dx) > Math.abs(dy)
+        ? (dx > 0 ? 'right' : 'left')
+        : (dy < 0 ? 'up' : 'down');
     }
-  }
 
-  function handleGlobalPointerCancel(event) {
-    const g = gestureRef.current;
-    if (!g.active || (event && g.pointerId !== event.pointerId)) return;
-    detachWindowListeners();
+    const dir = state.lockedDirection;
+    setActiveDirection(dir);
+
+    // ── Execute action based on locked direction ─────────────────────
+    if (dir === 'right' || dir === 'left') {
+      // Track skip — fires once per gesture
+      setIsAdjustingVolume(false);
+      if (!state.trackActionTriggered) {
+        state.trackActionTriggered = true;
+        if (dir === 'right') onNextRef.current?.();
+        else onPreviousRef.current?.();
+      }
+    } else {
+      // Volume — continuous while dragging up/down
+      setIsAdjustingVolume(true);
+      const moveY = state.lastVerticalY - event.clientY;
+      if (Math.abs(moveY) >= VERTICAL_STEP_PX) {
+        // Every VERTICAL_STEP_PX pixels = 1% volume
+        const steps = Math.trunc(moveY / VERTICAL_STEP_PX);
+        changeVolume(steps);                        // steps is +N or -N
+        state.lastVerticalY = event.clientY;
+      }
+    }
+  }, [clearHoldTimer, changeVolume]);
+
+  const onPointerUp = useCallback((event) => {
+    const state = pointerStateRef.current;
+    if (!state.active || state.pointerId !== event.pointerId) return;
+
+    const wasExpanded = state.expanded;
+    const wasCancelled = state.cancelled;
+
+    try {
+      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+        event.currentTarget.releasePointerCapture(event.pointerId);
+      }
+    } catch { /* ignore */ }
+
     resetGesture();
-  }
 
-  useEffect(
-    () => () => {
-      clearHoldTimer();
-      window.removeEventListener('pointermove', handleGlobalPointerMove);
-      window.removeEventListener('pointerup', handleGlobalPointerUp);
-      window.removeEventListener('pointercancel', handleGlobalPointerCancel);
-    },
-    [clearHoldTimer, handleGlobalPointerMove]
-  );
+    // Tap = play/pause; expanded but cancelled = no action; expanded = action already fired
+    if (!wasExpanded && !wasCancelled) {
+      onTogglePlayRef.current?.();
+    }
+  }, [resetGesture]);
 
-  const onPointerDown = useCallback(
-    (event) => {
-      if (event.isPrimary === false) return;
-      if (event.button !== undefined && event.button !== 0) return;
-      if (gestureRef.current.active) return;
-
-      clearHoldTimer();
-
-      gestureRef.current = {
-        active: true,
-        pointerId: event.pointerId,
-        startX: event.clientX,
-        startY: event.clientY,
-        startTime: Date.now(),
-        maxDistance: 0,
-        expanded: false,
-        lockedDirection: null,
-        targetVolume: volumeRef.current,
-        actionExecuted: false,
-      };
-
-      window.addEventListener('pointermove', handleGlobalPointerMove);
-      window.addEventListener('pointerup', handleGlobalPointerUp);
-      window.addEventListener('pointercancel', handleGlobalPointerCancel);
-
-      holdTimerRef.current = window.setTimeout(() => {
-        const g = gestureRef.current;
-        if (!g.active) return;
-        g.expanded = true;
-        setIsExpanded(true);
-      }, HOLD_DELAY_MS);
-    },
-    [clearHoldTimer, handleGlobalPointerMove]
-  );
+  const onPointerCancel = useCallback(() => {
+    resetGesture();
+  }, [resetGesture]);
 
   const adjustVolumeStep = useCallback((delta) => {
-    const nextVol = Math.min(100, Math.max(0, volumeRef.current + delta));
-    volumeRef.current = nextVol;
-    callbacksRef.current.onChangeVolume?.(nextVol);
-    setPreviewVolume(nextVol);
+    changeVolume(delta);
     setIsAdjustingVolume(true);
     setActiveDirection(delta >= 0 ? 'up' : 'down');
-  }, []);
+  }, [changeVolume]);
 
   return {
     isExpanded,
     isAdjustingVolume,
     activeDirection,
-    displayVolume: isAdjustingVolume ? previewVolume : volume,
+    isCancelled,
+    volume,
     knobOffset,
     adjustVolumeStep,
-    pointerHandlers: {
-      onPointerDown,
-    },
+    pointerHandlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel },
   };
 }

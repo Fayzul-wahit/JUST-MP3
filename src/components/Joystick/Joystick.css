@@ -1,4 +1,4 @@
-/* Signature Floating Gesture Joystick (Normal + Expanded Hold + Volume Feedback) */
+/* Signature Floating Gesture Joystick */
 
 .joystick-section {
   width: 100%;
@@ -6,12 +6,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(2px, 0.6dvh, var(--space-sm)) 0;
-  min-height: clamp(82px, 11.5dvh, 108px);
-}
-
-.joystick-section.is-expanded {
-  min-height: clamp(172px, 24dvh, 224px);
+  padding: var(--space-sm) 0;
+  min-height: 224px;
 }
 
 .joystick-normal-wrap {
@@ -22,8 +18,8 @@
 }
 
 .joystick-center-btn {
-  width: clamp(76px, 11dvh, 96px);
-  height: clamp(76px, 11dvh, 96px);
+  width: 96px;
+  height: 96px;
   border-radius: var(--radius-full);
   border: 2px solid rgba(184, 149, 118, 0.6);
   display: flex;
@@ -35,9 +31,7 @@
   transition: transform var(--duration-state-change) var(--ease-state-change);
 }
 
-.joystick-center-btn:active {
-  transform: scale(0.95);
-}
+.joystick-center-btn:active { transform: scale(0.95); }
 
 .joystick-center-btn:focus-visible {
   outline: none;
@@ -52,18 +46,17 @@
   color: var(--color-dark-espresso);
 }
 
-/* Expanded Hold Orbit */
+/* ── Expanded Orbit ─────────────────────────────────────────────────── */
 .joystick-orbit {
   position: relative;
-  width: clamp(172px, 24dvh, 224px);
-  height: clamp(172px, 24dvh, 224px);
+  width: 240px;
+  height: 240px;
   border-radius: var(--radius-full);
   border: 1px solid rgba(184, 149, 118, 0.28);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-columns: 72px 1fr 72px;   /* fixed satellite columns */
+  grid-template-rows:    72px 1fr 72px;
   place-items: center;
-  padding: var(--space-xs);
   touch-action: none;
   -webkit-touch-callout: none;
   background: radial-gradient(
@@ -74,15 +67,10 @@
   );
 }
 
-.joystick-slot-top {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.joystick-slot-left {
-  grid-column: 1;
-  grid-row: 2;
-}
+.joystick-slot-top    { grid-column: 2; grid-row: 1; }
+.joystick-slot-left   { grid-column: 1; grid-row: 2; }
+.joystick-slot-right  { grid-column: 3; grid-row: 2; }
+.joystick-slot-bottom { grid-column: 2; grid-row: 3; }
 
 .joystick-slot-center {
   grid-column: 2;
@@ -91,22 +79,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
+  /* centre cell is whatever is left after the 72px columns/rows */
+  width: 100%;
+  height: 100%;
+  overflow: visible;    /* let knob move but not push layout */
 }
 
-.joystick-slot-right {
-  grid-column: 3;
-  grid-row: 2;
-}
-
-.joystick-slot-bottom {
-  grid-column: 2;
-  grid-row: 3;
-}
-
+/* ── Satellites ─────────────────────────────────────────────────────── */
 .joystick-satellite {
-  width: clamp(40px, 5.5dvh, 48px);
-  height: clamp(40px, 5.5dvh, 48px);
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-full);
   border: 1px solid rgba(184, 149, 118, 0.5);
   display: flex;
@@ -114,23 +96,23 @@
   justify-content: center;
   color: var(--color-dark-espresso);
   transition:
-    transform var(--duration-state-change) var(--ease-state-change),
-    opacity var(--duration-state-change) var(--ease-state-change),
-    background var(--duration-state-change) var(--ease-state-change),
-    color var(--duration-state-change) var(--ease-state-change),
-    box-shadow var(--duration-state-change) var(--ease-state-change);
+    transform     var(--duration-state-change) var(--ease-state-change),
+    background    var(--duration-state-change) var(--ease-state-change),
+    color         var(--duration-state-change) var(--ease-state-change),
+    box-shadow    var(--duration-state-change) var(--ease-state-change),
+    opacity       var(--duration-state-change) var(--ease-state-change);
 }
 
 .joystick-satellite.is-active {
   border-color: rgba(248, 240, 230, 0.6);
   color: var(--color-warm-ivory);
-  transform: scale(1.06);
+  transform: scale(1.08);
 }
 
+/* Inactive directions fade when another is selected */
 .joystick-satellite.is-dimmed {
-  opacity: 0.3;
-  pointer-events: none;
-  cursor: default;
+  opacity: 0.32;
+  transform: scale(0.92);
 }
 
 .joystick-satellite:focus-visible {
@@ -138,13 +120,12 @@
   box-shadow: 0 0 0 2px var(--color-secondary);
 }
 
-.joystick-satellite-icon {
-  font-size: 20px;
-}
+.joystick-satellite-icon { font-size: 20px; }
 
+/* ── Held centre knob ───────────────────────────────────────────────── */
 .joystick-held-knob {
-  width: clamp(64px, 9dvh, 80px);
-  height: clamp(64px, 9dvh, 80px);
+  width: 72px;
+  height: 72px;
   border-radius: var(--radius-full);
   border: 2px solid var(--color-soft-bronze);
   display: flex;
@@ -154,7 +135,21 @@
   gap: 2px;
   color: var(--color-dark-espresso);
   touch-action: none;
-  transition: transform 80ms ease-out;
+  /* position in the centre cell without affecting grid flow */
+  position: absolute;
+  transition: transform 80ms ease-out, border-color 150ms ease, background 150ms ease;
+  z-index: 10;
+}
+
+/* Cancel state — knob returned to centre */
+.joystick-held-knob.is-cancel {
+  border-color: rgba(186, 26, 26, 0.5);
+  background: rgba(186, 26, 26, 0.08);
+}
+
+.joystick-cancel-icon {
+  font-size: 26px;
+  color: var(--color-error);
 }
 
 .joystick-held-icon {
@@ -162,3 +157,6 @@
   color: var(--color-dark-espresso);
 }
 
+/* Volume readout inside held knob */
+.volume-readout-icon  { font-size: 18px; }
+.volume-readout-value { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; }
