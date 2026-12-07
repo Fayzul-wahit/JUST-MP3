@@ -10,3 +10,11 @@ createRoot(document.getElementById('root')).render(
   </StrictMode>
 );
 
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/JUST-MP3/sw.js')
+      .then((reg) => console.log('SW registered:', reg.scope))
+      .catch((err) => console.warn('SW failed:', err));
+  });
+}
