@@ -2,14 +2,31 @@ import { useEffect, useState } from 'react';
 import defaultVinylLabel from '../../assets/default-vinyl-label.svg';
 import './Turntable.css';
 
-export function Turntable({ artwork, title, isPlaying, isCompact = false }) {
+export function Turntable({
+  artwork,
+  title,
+  isPlaying,
+  isSpinningUp = false,
+  isCompact = false,
+}) {
+  const [displayedArtwork, setDisplayedArtwork] = useState(artwork);
+  const [isArtworkFading, setIsArtworkFading] = useState(false);
   const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
-    setImgFailed(false);
-  }, [artwork]);
+    if (artwork === displayedArtwork) return undefined;
 
-  const labelSrc = !artwork || imgFailed ? defaultVinylLabel : artwork;
+    setIsArtworkFading(true);
+    const timer = window.setTimeout(() => {
+      setImgFailed(false);
+      setDisplayedArtwork(artwork);
+      setIsArtworkFading(false);
+    }, 300);
+
+    return () => window.clearTimeout(timer);
+  }, [artwork, displayedArtwork]);
+
+  const labelSrc = !displayedArtwork || imgFailed ? defaultVinylLabel : displayedArtwork;
 
   return (
     <section aria-label="Vintage Turntable" className="turntable-section">
@@ -36,17 +53,18 @@ export function Turntable({ artwork, title, isPlaying, isCompact = false }) {
           {/* Spinning Vinyl Disc */}
           <div
             data-component="VinylRecord"
-            className={`vinyl-disc vinyl-spinning${isPlaying ? '' : ' vinyl-paused'}`}
+            className={`vinyl-disc vinyl-spinning${isPlaying ? '' : ' vinyl-paused'}${
+              isSpinningUp ? ' vinyl-spinning-up' : ''
+            }`}
           >
             <div className="vinyl-sheen" />
 
             {/* Album Artwork Center Label */}
             <div className="vinyl-label">
               <img
-                key={labelSrc}
                 src={labelSrc}
                 alt={title ? `${title} album artwork` : 'Vinyl center label'}
-                className="vinyl-artwork"
+                className={`vinyl-artwork${isArtworkFading ? ' is-fading' : ''}`}
                 onError={() => setImgFailed(true)}
               />
               <div className="vinyl-spindle bronze-spindle" />
@@ -82,4 +100,3 @@ export function Turntable({ artwork, title, isPlaying, isCompact = false }) {
     </section>
   );
 }
-

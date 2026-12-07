@@ -181,6 +181,41 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  opacity: 1;
+  transition: opacity 300ms ease;
+}
+
+.vinyl-artwork.is-fading {
+  opacity: 0;
+}
+
+@keyframes spinUpBurst {
+  0% {
+    animation-duration: 8000ms;
+    filter: blur(0px);
+  }
+  30% {
+    animation-duration: 400ms;
+    filter: blur(2.5px);
+  }
+  65% {
+    animation-duration: 1200ms;
+    filter: blur(1px);
+  }
+  100% {
+    animation-duration: 8000ms;
+    filter: blur(0px);
+  }
+}
+
+.vinyl-disc.vinyl-spinning.vinyl-spinning-up {
+  animation:
+    spinVinyl var(--duration-vinyl-spin) linear infinite,
+    spinUpBurst 900ms ease-in-out 1;
+}
+
+.vinyl-disc.vinyl-spinning-up {
+  animation: spinUpBurst 900ms ease-in-out 1;
 }
 
 .vinyl-spindle {

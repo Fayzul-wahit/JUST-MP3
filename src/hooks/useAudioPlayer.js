@@ -17,8 +17,10 @@ function loadFavourites() {
 
 export function useAudioPlayer(tracks = SONGS) {
   const controllerRef = useRef(null);
+  const spinUpTimerRef = useRef(null);
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
+  const [isSpinningUp, setIsSpinningUp] = useState(false);
   const [playback, setPlayback] = useState({
     isPlaying: false,
     isLoading: false,
@@ -38,6 +40,20 @@ export function useAudioPlayer(tracks = SONGS) {
       crossfadeMs: 1500,
       onTrackChange: (_track, index) => {
         setCurrentTrackIndex(index);
+        setIsSpinningUp(true);
+
+        // Place a short (<1s) mechanical cluck sound at public/sounds/vinyl-cluck.mp3
+        const cluck = new Audio(`${import.meta.env.BASE_URL}sounds/vinyl-cluck.mp3`);
+        cluck.volume = 0.6;
+        cluck.play().catch(() => {});
+
+        if (spinUpTimerRef.current !== null) {
+          window.clearTimeout(spinUpTimerRef.current);
+        }
+        spinUpTimerRef.current = window.setTimeout(() => {
+          setIsSpinningUp(false);
+          spinUpTimerRef.current = null;
+        }, 900);
       },
       onPlaybackUpdate: (nextState) => {
         setPlayback({ ...nextState });
@@ -47,6 +63,10 @@ export function useAudioPlayer(tracks = SONGS) {
     controllerRef.current = controller;
 
     return () => {
+      if (spinUpTimerRef.current !== null) {
+        window.clearTimeout(spinUpTimerRef.current);
+        spinUpTimerRef.current = null;
+      }
       controller.destroy();
       controllerRef.current = null;
     };
@@ -99,6 +119,7 @@ export function useAudioPlayer(tracks = SONGS) {
     currentTrack,
     currentTrackIndex,
     isPlaying: playback.isPlaying,
+    isSpinningUp,
     isLoading: playback.isLoading,
     currentTime: playback.currentTime,
     duration: playback.duration,

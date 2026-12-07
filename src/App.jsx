@@ -65,6 +65,7 @@ export function App() {
                   artwork={currentTrack.artwork}
                   title={currentTrack.title}
                   isPlaying={player.isPlaying}
+                  isSpinningUp={player.isSpinningUp}
                   isCompact={joystick.isExpanded}
                 />
 

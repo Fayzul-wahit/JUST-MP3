@@ -1,0 +1,8 @@
+name = "just-mp3-worker"
+main = "worker/index.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+B2_BUCKET = "just-mp3-audio"
+B2_ENDPOINT = "s3.us-east-005.backblazeb2.com"
+B2_REGION = "us-east-005"

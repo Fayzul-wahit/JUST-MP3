@@ -111,11 +111,8 @@ export class PlaybackController {
   async next() {
     if (this.tracks.length === 0) return;
     if (this.tracks.length === 1) {
-      // Single track: restart cleanly from 00:00 (preserving play state)
       this.engine.seek(0);
-      if (this.state.isPlaying) {
-        await this.engine.play();
-      }
+      if (this.state.isPlaying) await this.engine.play();
       return;
     }
     await this.selectTrack(this.currentIndex + 1, {
@@ -128,9 +125,7 @@ export class PlaybackController {
     if (this.tracks.length === 0) return;
     if (this.tracks.length === 1) {
       this.engine.seek(0);
-      if (this.state.isPlaying) {
-        await this.engine.play();
-      }
+      if (this.state.isPlaying) await this.engine.play();
       return;
     }
     await this.selectTrack(this.currentIndex - 1, {
@@ -156,4 +151,3 @@ export class PlaybackController {
     this.engine.destroy();
   }
 }
-

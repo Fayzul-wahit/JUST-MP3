@@ -54,7 +54,6 @@ export class AudioEngine {
 
     this.activeDeckKey = 'A';
     this.isCrossfading = false;
-    this.transitionId = 0;
     this.nearEndTriggeredForSrc = null;
     this.crossfadeRafId = null;
     this.crossfadeTimerId = null;
@@ -165,7 +164,7 @@ export class AudioEngine {
       this.crossfadeRafId = null;
     }
     if (this.crossfadeTimerId !== null) {
-      window.clearInterval(this.crossfadeTimerId);
+      window.clearTimeout(this.crossfadeTimerId);
       this.crossfadeTimerId = null;
     }
     this.isCrossfading = false;
@@ -284,7 +283,6 @@ export class AudioEngine {
       return;
     }
 
-    // Cancel any previous in-flight crossfade cleanly before starting a new one
     if (this.isCrossfading) {
       this._cancelCrossfade();
       this._stopDeck(this.inactiveDeck);
@@ -293,7 +291,6 @@ export class AudioEngine {
     const incomingKey = this.inactiveDeckKey;
     const incomingDeck = this.decks[incomingKey];
 
-    const transitionId = ++this.transitionId;
     this.isCrossfading = true;
     this.nearEndTriggeredForSrc = null;
     incomingDeck.pause();
@@ -311,15 +308,12 @@ export class AudioEngine {
     try {
       await incomingDeck.play();
     } catch {
-      if (transitionId !== this.transitionId) return;
       this._cancelCrossfade();
       this._stopDeck(outgoingDeck);
       this.callbacks.onError?.('Unable to crossfade to the next MP3 file.');
       this.callbacks.onStateChange?.({ isPlaying: false, isLoading: false });
       return;
     }
-
-    if (transitionId !== this.transitionId) return;
 
     const startTime = performance.now();
     const durationMs = this.crossfadeMs;
@@ -330,29 +324,23 @@ export class AudioEngine {
       incomingDeck.volume = this.effectiveVolume;
     };
 
-    const updateVolumes = () => {
-      if (!this.isCrossfading || transitionId !== this.transitionId) return;
-      const elapsed = performance.now() - startTime;
+    const step = (now) => {
+      if (!this.isCrossfading) return;
+      const elapsed = now - startTime;
       const progress = Math.min(1, Math.max(0, elapsed / durationMs));
       const targetVol = this.effectiveVolume;
 
       outgoingDeck.volume = Math.max(0, targetVol * (1 - progress));
       incomingDeck.volume = Math.min(1, targetVol * progress);
 
-      if (progress >= 1) {
+      if (progress < 1) {
+        this.crossfadeRafId = window.requestAnimationFrame(step);
+      } else {
         finishCrossfade();
       }
     };
 
-    const step = () => {
-      updateVolumes();
-      if (this.isCrossfading && transitionId === this.transitionId) {
-        this.crossfadeRafId = window.requestAnimationFrame(step);
-      }
-    };
-
     this.crossfadeRafId = window.requestAnimationFrame(step);
-    this.crossfadeTimerId = window.setInterval(updateVolumes, 30);
   }
 
   destroy() {
@@ -363,4 +351,3 @@ export class AudioEngine {
     this.cleanupFns = [];
   }
 }
-
