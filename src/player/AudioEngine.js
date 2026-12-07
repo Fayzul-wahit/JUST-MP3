@@ -184,9 +184,9 @@ export class AudioEngine {
     this._stopDeck(this.inactiveDeck);
     this.nearEndTriggeredForSrc = null;
 
-    if (!src) {
+    if (!src || typeof src !== 'string' || !src.trim()) {
       this._stopDeck(this.activeDeck);
-      this.callbacks.onError?.('No audio path configured for this track.');
+      this.callbacks.onError?.('Audio source URL is missing or invalid.');
       return;
     }
 

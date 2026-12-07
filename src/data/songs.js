@@ -3,6 +3,10 @@ import defaultVinylLabel from '../assets/default-vinyl-label.svg';
 const WORKER_BASE = import.meta.env.VITE_WORKER_URL ?? '';
 const ART_BASE = `${import.meta.env.BASE_URL}artwork/`;
 
+if (!WORKER_BASE) {
+  console.warn('VITE_WORKER_URL is not set. Audio will fail on deployed site.');
+}
+
 /**
  * Stage 2 song catalog: audio streams from Cloudflare Worker + R2,
  * while cover artwork remains local in public/artwork/.

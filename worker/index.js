@@ -315,7 +315,7 @@ export default {
 
         if (!b2Response.ok && b2Response.status !== 206) {
           const errorText = await b2Response.text();
-          console.error('B2 error:', b2Response.status, errorText);
+          console.error('B2 fetch failed:', b2Response.status, errorText);
           return jsonResponse({ error: 'Storage error' }, 502, corsHeaders);
         }
 
