@@ -133,6 +133,18 @@ function jsonResponse(body, status, corsHeaders) {
   });
 }
 
+function encodeS3Key(key) {
+  return key
+    .split('/')
+    .map((segment) =>
+      encodeURIComponent(segment)
+        .replace(/'/g, '%27')
+        .replace(/\(/g, '%28')
+        .replace(/\)/g, '%29')
+    )
+    .join('/');
+}
+
 async function signB2Request({
   method,
   endpoint,
@@ -148,7 +160,7 @@ async function signB2Request({
   const dateStamp = amzDate.slice(0, 8);
   const service = 's3';
 
-  const encodedKey = encodeURIComponent(objectKey).replace(/%20/g, '+');
+  const encodedKey = encodeS3Key(objectKey);
   const canonicalUri = `/${bucket}/${encodedKey}`;
 
   const cleanRange = rangeHeader ? rangeHeader.trim() : '';
@@ -308,10 +320,18 @@ export default {
           rangeHeader,
         });
 
-        const b2Response = await fetch(signed.url, {
-          method: request.method,
-          headers: signed.headers,
-        });
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 30000);
+        let b2Response;
+        try {
+          b2Response = await fetch(signed.url, {
+            method: request.method,
+            headers: signed.headers,
+            signal: controller.signal,
+          });
+        } finally {
+          clearTimeout(timeout);
+        }
 
         if (!b2Response.ok && b2Response.status !== 206) {
           const errorText = await b2Response.text();

@@ -18,6 +18,7 @@ function loadFavourites() {
 export function useAudioPlayer(tracks = SONGS) {
   const controllerRef = useRef(null);
   const spinUpTimerRef = useRef(null);
+  const hasLoadedAudio = useRef(false);
 
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isSpinningUp, setIsSpinningUp] = useState(false);
@@ -76,14 +77,24 @@ export function useAudioPlayer(tracks = SONGS) {
   const isFavourite = currentTrack ? Boolean(favourites[currentTrack.id]) : false;
 
   const togglePlay = useCallback(() => {
+    if (!hasLoadedAudio.current && currentTrack) {
+      hasLoadedAudio.current = true;
+      controllerRef.current?.selectTrack(currentTrackIndex, {
+        crossfade: false,
+        autoplay: true,
+      });
+      return;
+    }
     controllerRef.current?.togglePlay();
-  }, []);
+  }, [currentTrack, currentTrackIndex]);
 
   const next = useCallback(() => {
+    hasLoadedAudio.current = true;
     controllerRef.current?.next();
   }, []);
 
   const previous = useCallback(() => {
+    hasLoadedAudio.current = true;
     controllerRef.current?.previous();
   }, []);
 

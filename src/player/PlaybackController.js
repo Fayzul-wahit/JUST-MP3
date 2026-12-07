@@ -38,11 +38,6 @@ export class PlaybackController {
       onEnded: () => this.handleAutoAdvance(),
       onError: (error) => this._emitState({ error }),
     });
-
-    const initialTrack = this.currentTrack;
-    if (initialTrack) {
-      this.engine.loadTrack(initialTrack.audio, { autoplay: false });
-    }
   }
 
   get currentTrack() {

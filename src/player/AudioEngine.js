@@ -159,6 +159,7 @@ export class AudioEngine {
   }
 
   _cancelCrossfade() {
+    this.isCrossfading = false;
     if (this.crossfadeRafId !== null) {
       window.cancelAnimationFrame(this.crossfadeRafId);
       this.crossfadeRafId = null;
@@ -167,7 +168,7 @@ export class AudioEngine {
       window.clearTimeout(this.crossfadeTimerId);
       this.crossfadeTimerId = null;
     }
-    this.isCrossfading = false;
+    this.activeDeck.volume = this.effectiveVolume;
   }
 
   _stopDeck(deck) {
@@ -305,14 +306,28 @@ export class AudioEngine {
     this.callbacks.onDurationChange?.(0);
     this.callbacks.onError?.(null);
 
+    const playPromise = incomingDeck.play();
+    let timeoutId = null;
+    const timeoutPromise = new Promise((_, reject) => {
+      timeoutId = window.setTimeout(() => reject(new Error('PlayTimeout')), 8000);
+    });
+
     try {
-      await incomingDeck.play();
-    } catch {
+      await Promise.race([playPromise, timeoutPromise]);
+    } catch (err) {
       this._cancelCrossfade();
       this._stopDeck(outgoingDeck);
+      if (err?.message === 'PlayTimeout' || err?.name === 'AbortError') {
+        this.loadTrack(nextSrc, { autoplay: true });
+        return;
+      }
       this.callbacks.onError?.('Unable to crossfade to the next MP3 file.');
       this.callbacks.onStateChange?.({ isPlaying: false, isLoading: false });
       return;
+    } finally {
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
+      }
     }
 
     const startTime = performance.now();
@@ -325,7 +340,11 @@ export class AudioEngine {
     };
 
     const step = (now) => {
-      if (!this.isCrossfading) return;
+      if (!this.isCrossfading) {
+        outgoingDeck.pause();
+        outgoingDeck.volume = 0;
+        return;
+      }
       const elapsed = now - startTime;
       const progress = Math.min(1, Math.max(0, elapsed / durationMs));
       const targetVol = this.effectiveVolume;
