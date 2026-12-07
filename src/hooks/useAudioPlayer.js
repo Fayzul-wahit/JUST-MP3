@@ -63,6 +63,11 @@ export function useAudioPlayer(tracks = SONGS) {
 
     controllerRef.current = controller;
 
+    if (tracks.length > 0 && tracks[0]?.audio) {
+      controller.engine.loadTrack(tracks[0].audio, { autoplay: false });
+      hasLoadedAudio.current = true;
+    }
+
     return () => {
       if (spinUpTimerRef.current !== null) {
         window.clearTimeout(spinUpTimerRef.current);

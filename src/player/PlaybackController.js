@@ -44,6 +44,10 @@ export class PlaybackController {
     return this.tracks[this.currentIndex] || null;
   }
 
+  get currentPosition() {
+    return this.engine.activeDeck.currentTime ?? 0;
+  }
+
   _emitState(partial) {
     this.state = { ...this.state, ...partial };
     this.onPlaybackUpdate?.(this.state);
@@ -96,7 +100,7 @@ export class PlaybackController {
 
     if (!track) return;
 
-    if (crossfade) {
+    if (crossfade && this.state.isPlaying) {
       await this.engine.crossfadeTo(track.audio, { autoplay });
     } else {
       this.engine.loadTrack(track.audio, { autoplay });
@@ -110,8 +114,9 @@ export class PlaybackController {
       if (this.state.isPlaying) await this.engine.play();
       return;
     }
+    const shouldCrossfade = this.state.isPlaying && this.currentPosition > 2;
     await this.selectTrack(this.currentIndex + 1, {
-      crossfade: this.state.isPlaying,
+      crossfade: shouldCrossfade,
       autoplay: this.state.isPlaying,
     });
   }
@@ -123,8 +128,9 @@ export class PlaybackController {
       if (this.state.isPlaying) await this.engine.play();
       return;
     }
+    const shouldCrossfade = this.state.isPlaying && this.currentPosition > 2;
     await this.selectTrack(this.currentIndex - 1, {
-      crossfade: this.state.isPlaying,
+      crossfade: shouldCrossfade,
       autoplay: this.state.isPlaying,
     });
   }
